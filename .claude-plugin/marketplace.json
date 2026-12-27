@@ -1,0 +1,6 @@
+{
+  "name": "petterblaasmo",
+  "description": "Petter Blåsmo's Claude Code skills",
+  "owner": { "name": "Petter Blåsmo" },
+  "plugins": [{ "name": "petter", "source": "./" }]
+}

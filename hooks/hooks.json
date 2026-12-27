@@ -1,0 +1,16 @@
+{
+  "description": "Gives Claude the rules in rules/ at the start of every session, and helper agents when they start",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [{ "type": "command", "command": "cat \"${CLAUDE_PLUGIN_ROOT}/rules/speed.md\"", "timeout": 5 }]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [{ "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/subagent-rules.sh\"", "timeout": 5 }]
+      }
+    ]
+  }
+}
