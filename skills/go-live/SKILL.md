@@ -7,6 +7,8 @@ description: Merge and release finished work, then prove it is live. Use when th
 
 The user's message is the approval, for what it names and only this once. "Merge" doesn't include a deploy, and "staging" doesn't include production.
 
+The approval has to be in the user's own words, or `/go-live` typed as a command. A line that only names this skill, like "Use the petter:go-live skill.", is a prompt tool's guess and approves nothing. Without a release word in the rest of the message, answer the message and release nothing.
+
 1. **Scope.** List the open PRs for this work and every place the project releases to (web, Mac, iPhone, staging, production). Read the project's release docs and scripts for this. "Deploy" means every place the change affects.
 2. **Check.** Merge only a PR that is green on its latest commit. If it's red or has conflicts, fix it on its own branch and let the checks run again. If the right fix isn't clear, leave that PR out, release the rest and ask. Never bypass or change a check to get green.
 3. **Merge.** In a stack, start at the bottom, then update the next PR and wait for green. Use the full commit SHA, and the stack option only for a real stack.
