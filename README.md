@@ -27,7 +27,7 @@ Write as you normally do and Claude picks the skill, or type its name, like `/go
 Claude and its helper agents get these at the start of every session. There is nothing to call: [`hooks/hooks.json`](hooks/hooks.json) does it.
 
 - [`rules/speed.md`](rules/speed.md): less waiting and faster testing, without skipping a check
-- [`rules/work.md`](rules/work.md): stay on the task, check before saying done, find the cause
+- [`rules/work.md`](rules/work.md): stay on the task, check before saying done, find the cause, and a fresh pair of eyes on bigger visible work
 
 ## Work on it
 
