@@ -4,7 +4,7 @@
     "SessionStart": [
       {
         "matcher": "startup|clear|compact",
-        "hooks": [{ "type": "command", "command": "cat \"${CLAUDE_PLUGIN_ROOT}/rules/speed.md\"", "timeout": 5 }]
+        "hooks": [{ "type": "command", "command": "cat \"${CLAUDE_PLUGIN_ROOT}\"/rules/*.md", "timeout": 5 }]
       }
     ],
     "SubagentStart": [

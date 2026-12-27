@@ -19,11 +19,15 @@ Write as you normally do and Claude picks the skill, or type its name, like `/go
 | `client-request` | A pasted message or email: every ask answered, plus a reply ready to send |
 | `go-live` | Merge and release finished work, then prove it is live |
 | `polish` | Fix how something looks or moves, in the project's own style |
+| `pr-images` | Before and after images in a PR, without opening a window |
 | `whats-left` | What is really left, checked now, as a short numbered list |
 
 ## Always on
 
-[`rules/speed.md`](rules/speed.md) is given to Claude at the start of every session, and to its helper agents: less waiting and faster testing, without skipping a check. There is nothing to call. [`hooks/hooks.json`](hooks/hooks.json) does it.
+Claude and its helper agents get these at the start of every session. There is nothing to call: [`hooks/hooks.json`](hooks/hooks.json) does it.
+
+- [`rules/speed.md`](rules/speed.md): less waiting and faster testing, without skipping a check
+- [`rules/work.md`](rules/work.md): stay on the task, check before saying done, find the cause
 
 ## Work on it
 
