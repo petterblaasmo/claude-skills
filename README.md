@@ -16,6 +16,7 @@ Write as you normally do and Claude picks the skill, or type its name, like `/go
 
 | Skill | Use |
 |---|---|
+| `audit` | What makes a project slow, costly or cluttered, proven and ranked. Asks before it deletes |
 | `client-request` | A pasted message or email: every ask answered, plus a reply ready to send |
 | `go-live` | Merge and release finished work, then prove it is live |
 | `polish` | Fix how something looks or moves, in the project's own style |
