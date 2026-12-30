@@ -8,7 +8,7 @@ Read [`docs/decisions.md`](docs/decisions.md) before you suggest anything new. I
 
 - **The main checkout is live.** On the owner's Mac, `~/.claude/skills/petter` is a symlink to it, in every Claude profile. Whatever is checked out there is what the next session loads, everywhere. Work in a separate worktree, and never switch branch or edit in the main checkout.
 - **This repo is public.** No names of clients, colleagues or private projects, no email addresses, no private paths, also not in commits, PR text or examples. `git config user.email` must end in `@users.noreply.github.com`.
-- **One PR per change,** as a draft first. Merging needs the owner's own word, because a merge goes live.
+- **One PR per change,** as a draft first. Merging needs the owner's own word. That yes also covers the pull that makes it live, see [After a merge](#after-a-merge).
 
 ## Where a rule belongs
 
@@ -60,7 +60,7 @@ Leave out `--plugin-dir` for the run without. `--setting-sources project` keeps 
 Before a PR is ready:
 
 ```sh
-claude plugin validate .                    # warns about the version and CLAUDE.md, both on purpose
+claude plugin validate .                    # warns about version, CLAUDE.md and icon: all three are fine
 cat rules/*.md                              # what a session gets
 sh hooks/subagent-rules.sh | jq .           # what a helper agent gets, must be valid JSON
 ```
@@ -69,7 +69,7 @@ If you changed a hook or a rule, also start one session with the worktree as `--
 
 ## After a merge
 
-1. `git pull --ff-only` in the main checkout. That is the release on the owner's Mac. Open sessions keep the old version.
+1. Whoever merged runs `git pull --ff-only` in the main checkout. Until then nothing has changed on the owner's Mac: the pull is the release there, not the merge. Open sessions keep the old version.
 2. Start one new session and check that the change is there.
 3. Remove your worktree and local branch. Leave the remote branch.
 
