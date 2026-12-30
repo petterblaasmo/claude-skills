@@ -37,6 +37,8 @@ It started as a clean-up in December 2026. Most of the installed skills had neve
 | Code review of every risky change | Same number of real bugs left with and without. A fresh helper on *existing* code is worth asking for: 14 of 16 known bugs, as many as `/code-review` in half the time |
 | A rule about designs the user has rejected | After compaction 0 of 24 layouts brought back a rejected idea |
 | From the playbook: 30 agents at once, merging on its own, "my friend found a 10x win" | Memory and API limits are shared, merging needs the user's word, and rules should be true |
+| Lines in `go-live` for "merge all open PRs": try them together first, and check that drafts are ready | It already does, 3 of 3 each. Two PRs that were green alone but broke the site together: fixed before merging. A PR that needs a red one: held back. "All" includes drafts, by the owner's decision: the finished one went live, the ones with a placeholder or an untried phone test were held back and named. Real bulk merges have gone wrong, but before `go-live` existed. Not tested with many PRs, slow CI or checks that can't run |
+| [Theo's ten skills](https://github.com/t3dotgg/tstack) (`full-send`, `modernize`, `council` and others) | Read, not tested. Most overlap with ours, several force-push or close PRs without asking, and the trigger words are ones the user never types. Review by another provider's model is untested here |
 
 ## Learned on the way
 
