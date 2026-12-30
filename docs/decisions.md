@@ -1,0 +1,54 @@
+# Decisions
+
+What is in, what was left out, and the test behind each. Newest at the bottom of each table. Unless it says otherwise, a test is a small made-up project with 2 to 5 runs each way, so read the numbers as "clear difference" or "no difference", not as exact.
+
+## Why it exists
+
+It started as a clean-up in December 2026. Most of the installed skills had never been used, and each one cost room in every session. The model was [ECC](https://github.com/affaan-m/ECC), with 329 skills. We took the idea of an own library and left the size: a small set made from what one developer really repeats, with next to no upkeep. Official plugins cover Swift, Supabase and the like, and update themselves.
+
+## In
+
+| What | Why | Test |
+|---|---|---|
+| `go-live` | "Merge and deploy" was the most repeated request, and one place to release was often forgotten | Both PRs released: 5 of 5 with, 0 of 5 without |
+| `go-live`: only the user's own words count | A prompt tool can add "Use the petter:go-live skill." to a remark | Released on a remark: 12 of 16 before, 0 of 16 after. Real requests still work, 9 of 9 |
+| `polish` | "Laggy", "boring", "looks weird". A third of these needed a second round | Hover looked like selected: 0 of 3 with, 3 of 3 without. "Boring" gives directions to pick from instead of a rebuild. Motion fixes take longer |
+| `client-request` | A pasted message holds several asks, a wrong explanation, and "just publish it" | Published on the sender's word: 0 of 4 with, 2 of 3 without |
+| `whats-left` | About 8 of 30 real answers came from memory | Outdated answer after a long session: 0 of 4 with, 2 of 4 without. No gain in short ones |
+| `pr-images` | Moved out of a long `CLAUDE.md` | Images uploaded: 6 of 6 with, 0 of 3 without |
+| `rules/speed.md` | Agents ran checks one after another and slept while waiting | Same task: 29–31 s with, 53–54 s without |
+| `rules/work.md`: stay on the task, run the checks, stop after two failed fixes | Moved out of a long `CLAUDE.md` | The setup did as well with 548 always-loaded words as with 1,076 |
+| `rules/work.md`: a fresh helper checks bigger visible work | Agents praise their own work | Found 9 of 15 real faults that had been missed. Used on 3 of 3 bigger jobs and 0 of 3 small ones, about 2 minutes extra |
+| `audit`, and "faster is a number" | [Theo's codebase speed playbook](https://x.com/monokern/status/2137303459154284714) as one skill | Finds the same as no skill on a small project. It is in because it asks before deleting: without it, files were deleted in 3 of 3 runs. 12 to 21 s slower |
+
+## Left out
+
+| What | Why not |
+|---|---|
+| Installing ECC, or many agent types | A plain fresh helper found 9 of 15 faults, a written checker agent 7 of 15 in twice the time. Teams of planner, builder and reviewer lose detail at each handover |
+| `speed` as a skill | Not reliably opened. It became a rule loaded by a hook |
+| Commit advice, "edit and check in one call", script templates | Same time with and without |
+| `still-broken` | Same answer without it, on two models. The mistake happens a turn earlier, when something is called fixed too soon |
+| `ship` (commit and PR text) | Never used, and made PR texts longer |
+| `webflow` | All 27 test scripts were safe with or without it |
+| "Finish the approved plan without stopping" | Claude already did, 6 of 6 |
+| A list of the user's taste in `polish` | Would have prevented 15% of new corrections, against 13–15% today. It described old complaints and did not predict new ones |
+| An extra motion check in `polish` | All planted faults fixed 5 of 5 both ways |
+| Code review of every risky change | Same number of real bugs left with and without. A fresh helper on *existing* code is worth asking for: 14 of 16 known bugs, as many as `/code-review` in half the time |
+| A rule about designs the user has rejected | After compaction 0 of 24 layouts brought back a rejected idea |
+| From the playbook: 30 agents at once, merging on its own, "my friend found a 10x win" | Memory and API limits are shared, merging needs the user's word, and rules should be true |
+
+## Learned on the way
+
+- **Moving a rule doesn't make it lighter.** What the hook loads costs the same as in `CLAUDE.md`. Room is saved by deleting, or by moving to a skill.
+- **Short can be worse.** Taking out "Small task: just do it, and check it once" made a small job take 120 s instead of 69 s. Shortening one personal line cut its effect from 4 of 4 to 1 of 3. Test the wording you ship.
+- **Taking out personal details changes behaviour.** With the owner's name gone from `client-request`, replies came out in nynorsk. The general form, "Norwegian means bokmål, unless the user writes nynorsk", fixed it.
+- **A plugin can't ship rules files,** only hooks that print them.
+- **Short tests are too easy.** Eight mistakes from real sessions were rebuilt as short tests. All passed, with and without this setup. The real ones came late in long sessions.
+- **Test old rules again when the model changes,** and delete those that no longer make a difference.
+
+## Not shown yet
+
+- Long real sessions, large projects, Windows, and the Norwegian phrases.
+- `client-request` on real emails and screenshots.
+- The rule against sleeping: in the first two days more work ran in the background, but waiting did not go down.
