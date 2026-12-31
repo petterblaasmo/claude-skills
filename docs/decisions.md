@@ -20,6 +20,7 @@ It started as a clean-up in December 2026. Most of the installed skills had neve
 | `rules/work.md`: stay on the task, run the checks, stop after two failed fixes | Moved out of a long `CLAUDE.md` | The setup did as well with 548 always-loaded words as with 1,076 |
 | `rules/work.md`: a fresh helper checks bigger visible work | Agents praise their own work | Found 9 of 15 real faults that had been missed. Used on 3 of 3 bigger jobs and 0 of 3 small ones, about 2 minutes extra |
 | `audit`, and "faster is a number" | [Theo's codebase speed playbook](https://x.com/monokern/status/2137303459154284714) as one skill | Finds the same as no skill on a small project. It is in because it asks before deleting: without it, files were deleted in 3 of 3 runs. 12 to 21 s slower |
+| `minimal-site` | New homepages came out as ordinary ones, however many were tried. Written from twelve live sites and ten motion pieces, used and measured | Four made-up briefs, one site with and one without for each, judged blind on idea, first screen, movement, use, finish and own character. 5 of 6 verdicts for the skill, 47.8 of 60 points against 44.0. On the two briefs that were never used while writing it: 3 of 4 verdicts, 48.1 against 44.1. Takes over half as much again: 15 min and $3.40 a site, against 10 min and $2.20 |
 
 ## Left out
 
@@ -38,6 +39,7 @@ It started as a clean-up in December 2026. Most of the installed skills had neve
 | A rule about designs the user has rejected | After compaction 0 of 24 layouts brought back a rejected idea |
 | From the playbook: 30 agents at once, merging on its own, "my friend found a 10x win" | Memory and API limits are shared, merging needs the user's word, and rules should be true |
 | Lines in `go-live` for "merge all open PRs": try them together first, and check that drafts are ready | It already does, 3 of 3 each. Two PRs that were green alone but broke the site together: fixed before merging. A PR that needs a red one: held back. "All" includes drafts, by the owner's decision: the finished one went live, the ones with a placeholder or an untried phone test were held back and named. Real bulk merges have gone wrong, but before `go-live` existed. Not tested with many PRs, slow CI or checks that can't run |
+| The first two wordings of `minimal-site` | Won 1 of 3. The idea became an effect on the words, so they were hard to read, and the first screen didn't say who or what. Three changes turned it: start from what the visitor came to do, let their own hand do it, and never make anything that must be read out of the effect |
 | [Theo's ten skills](https://github.com/t3dotgg/tstack) (`full-send`, `modernize`, `council` and others) | Read, not tested. Most overlap with ours, several force-push or close PRs without asking, and the trigger words are ones the user never types. Review by another provider's model is untested here |
 
 ## Learned on the way
@@ -47,10 +49,13 @@ It started as a clean-up in December 2026. Most of the installed skills had neve
 - **Taking out personal details changes behaviour.** With the owner's name gone from `client-request`, replies came out in nynorsk. The general form, "Norwegian means bokmål, unless the user writes nynorsk", fixed it.
 - **A plugin can't ship rules files,** only hooks that print them.
 - **Short tests are too easy.** Eight mistakes from real sessions were rebuilt as short tests. All passed, with and without this setup. The real ones came late in long sessions.
+- **Design can be judged blind.** A helper that gets two sites without knowing which is which finds real faults, and two judges often name the same first one. But one verdict is thin: the same two sites won narrowly once each. Ask twice.
+- **Keep some test briefs unseen.** After three rounds the wording fits the briefs it was changed on. Only new ones show if it helps in general.
 - **Test old rules again when the model changes,** and delete those that no longer make a difference.
 
 ## Not shown yet
 
 - Long real sessions, large projects, Windows, and the Norwegian phrases.
 - `client-request` on real emails and screenshots.
+- `minimal-site` on a real brief with real content, on larger sites, with other models, and judged by people. Each site was made once.
 - The rule against sleeping: in the first two days more work ran in the background, but waiting did not go down.
