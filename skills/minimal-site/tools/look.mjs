@@ -2,10 +2,11 @@
 // See a page the way a visitor does, without a window on the screen. Needs playwright or playwright-core, and Chrome.
 //
 //   node look.mjs still <url> <out.jpg> [--size 1440x900] [--scale 1] [--wait 1500] [--do "..."] [--phone] [--dark] [--webkit]
-//   node look.mjs film  <url> <out.jpg> [--do "wheel:600"] [--ms 1500] [--frames 12] [--cols 4] [--size 1440x900] [--wait 1500] [--first "..."]
+//   node look.mjs film  <url> <out.jpg> [--do "wheel:600"] [--from 0] [--ms 1500] [--frames 12] [--cols 4] [--size 1440x900] [--wait 1500] [--first "..."]
 //   node look.mjs side  <out.jpg> <a.jpg> <b.jpg> [...] [--height 700]
 //
 // film lays the frames of one movement out on one sheet, each with its time in ms. Use --do load to film the page coming in.
+// --from starts the sheet that many ms into the movement. Frames in a row from its fastest moment: --from 200 --ms 320 --frames 8
 // Steps, separated by spaces: wheel:600  move:700,450  click:700,450  drag:900,300,500,340  key:Escape  wait:500
 // --first runs steps before the film starts, for example opening a page before filming how it closes.
 import { createRequire } from 'node:module';
@@ -71,8 +72,8 @@ try {
       const t0 = Date.now(), ms = +(opt.ms || (load ? 4000 : 1500));
       if (load) await page.goto(url, { waitUntil: 'commit' }); else await act(page, opt.do || 'wheel:600');
       await sleep(Math.max(0, ms - (Date.now() - t0))); await cdp.send('Page.stopScreencast');
-      const n = +(opt.frames || 12), cols = +(opt.cols || 4), cw = Math.min(w, Math.round(2000 / cols)), ch = Math.round(cw * h / w);
-      const cells = Array.from({ length: n }, (_, i) => { const at = i * ms / (n - 1); let f = got[0]; for (const g of got) if (g[0] - t0 <= at) f = g; return `<figure><figcaption>${Math.round(at)} ms</figcaption><img src="data:image/jpeg;base64,${f[1]}" width="${cw}" height="${ch}"></figure>`; }).join('');
+      const n = +(opt.frames || 12), from = +(opt.from || 0), cols = +(opt.cols || 4), cw = Math.min(w, Math.round(2000 / cols)), ch = Math.round(cw * h / w);
+      const cells = Array.from({ length: n }, (_, i) => { const at = from + i * (ms - from) / (n - 1); let f = got[0]; for (const g of got) if (g[0] - t0 <= at) f = g; return `<figure><figcaption>${Math.round(at)} ms</figcaption><img src="data:image/jpeg;base64,${f[1]}" width="${cw}" height="${ch}"></figure>`; }).join('');
       const sheet = await b.newPage({ viewport: { width: cols * cw + (cols + 1) * 6, height: 100 } });
       await sheet.setContent(`<style>body{margin:0;padding:6px;background:#444;display:grid;grid-template-columns:repeat(${cols},${cw}px);gap:6px}figure{margin:0}figcaption{font:12px/18px sans-serif;color:#fff}img{display:block}</style>${cells}`);
       await sheet.evaluate(() => Promise.all([...document.images].map(i => i.decode())));

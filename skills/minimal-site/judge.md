@@ -7,7 +7,7 @@ Your own page looks better to you than it is. "It works and has no errors" says 
 - **Close it, wait a minute, write down what you remember.** It should be a thing or a deed, not "nice type".
 
 ## Look
-1. Stills of every page at rest, at the user's window size and on a phone. Films of load, scroll, point, open and close, as sheets of frames: `tools/look.mjs`.
+1. Stills of every page at rest, at the user's window size and on a phone. Films of load, scroll, point, open and close, as sheets of frames: `tools/look.mjs`. Then **eight frames in a row** from the fastest moment of each (`--from 200 --ms 320 --frames 8`). A pattern that looks different in every one of them flickers: let what is near move less, or blur it the way it moves. Something that is there in one and gone in the next is a cut: let it fade.
 2. Put your first screen beside one from [references.md](references.md), same size. **Which one would you click?** If it's the other, write what it has in things you can measure: size of the main picture, share of empty space, range from dark to light, number of type sizes, how far things move. Fix the largest gap only. Look again.
 3. Squint, or blur the picture 20 px. One mass and one void? Or a field of equal boxes?
 

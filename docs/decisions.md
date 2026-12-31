@@ -57,5 +57,6 @@ It started as a clean-up in December 2026. Most of the installed skills had neve
 
 - Long real sessions, large projects, Windows, and the Norwegian phrases.
 - `client-request` on real emails and screenshots.
+- "Eight frames in a row" in `minimal-site`. It came out of the first real use: spread-out frames had hidden that the picture flickered while it moved. Not tested against the version without it.
 - `minimal-site` on a real brief with real content, on larger sites, with other models, and judged by people. Each site was made once.
 - The rule against sleeping: in the first two days more work ran in the background, but waiting did not go down.
