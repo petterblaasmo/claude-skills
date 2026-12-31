@@ -1,6 +1,13 @@
 # The rest of the site
 
-Everything here is the same world and the same verb as the first screen. If a page needs its own effect, leave it plain instead.
+Everything here is the same world and the same verb as the first screen, doing a new job each time. If a page needs its own effect, leave it plain instead.
+
+## The errand
+- What the visitor came for is answered in full, in plain words, one scroll or one press from the first screen: what it is, what it costs, how it goes, how to start. Few words is for the first screen. Here they get enough to say yes.
+- Let the idea help: the thing from the first screen becomes the index they pick from, the ticket they fill in, the map that shows the way. One such thing. The rest is well set text.
+- What makes them trust it is shown, not claimed: how the work is done, the person's own words, real things.
+- The way to start (book, buy, write) is in sight on every page, looks like something to press, and works.
+- The screens below the first are composed as carefully as the first. Large text on an empty ground because the idea ran out is a fault.
 
 ## Loader
 - **Its first mark is already the content** in its smallest form: three lines that become the cards, one small picture that becomes the pack, the first disc seen from its edge. It ends in the first screen, with nothing thrown away and no curtain between.

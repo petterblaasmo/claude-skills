@@ -5,13 +5,13 @@ At rest it is calm and complete. One thing may live there, slowly: the hand of a
 ## Rules
 
 1. **One number drives it.** `speed` from the scroll, `open` from 0 to 1, `near` from the pointer. Everything on the screen is a function of those. No separate tween per element.
-2. **The hand scrolls.** The page follows the wheel, finger or keys directly. Nothing scrolls, snaps or plays on by itself. The effect grows with speed and is gone at rest.
+2. **The hand leads.** The page follows the wheel, finger or keys directly. Nothing scrolls, snaps or plays on by itself. The effect grows with speed and is gone at rest. What looks as if it can be held can be held: it follows a drag one to one, keeps the speed it had when let go, is easy to stop at the right place, and answers a plain click and the arrow keys too.
 3. **One thing leads:** surface, then picture, then title, then words. Words don't move while the surface does. They come when it has landed.
 4. **What was pressed becomes the page,** and its title travels with it. The others step aside. Leave a sliver of the neighbours, so it's clear where you are.
 5. **Shape lags size.** A bend, a tilt or a blur goes last (use `1 - e³` where size uses `e`). That makes it look like a material.
 6. **Closing goes back the same way,** to the same place, a little quicker.
 7. **It can turn round halfway.** Springs start from where things are now.
-8. **The pace is part of the idea.** A page for someone who waits doesn't let ten items race by in a second, however hard the wheel is spun.
+8. **The pace is part of the idea.** A courier and a watchmaker don't move alike, however hard the wheel is spun. Decide how fast things may go by, and hold it.
 
 ## Measured
 

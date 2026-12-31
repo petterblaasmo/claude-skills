@@ -25,13 +25,14 @@ They carry most of what people see, so sort them before any layout.
 - **Put the mass on something:** standing on the foot of the window, hanging from its top, cut by its side. Centred with air all round is the weakest place, unless it is very small or very large.
 - **Large or tiny.** The main thing takes 45% or more of the width or height, or 5% or less. Three medium cards in a row is what templates look like.
 - **Few edges.** Words start on the edges of the pictures. Gap and margin are the same (8–16 px), or clearly different (8 and 77). Count the left edges on the screen: four at most.
-- **Let one thing be cut by the window.** It says there is more, so you need no "scroll" hint.
+- **Let one thing be cut by the window** when there is more that way. Then you need no "scroll" hint. Anything else that is cut looks like a mistake.
+- **Cut-outs** are looked at twice as large before they are used: no flat edge where the photo ended, no halo, and the same light and ground as the rest.
 
 ## Type
 
 - **One family. One size, or two far apart:** 10–16 px for everything, and at most one line at 28–75 px. Nothing between.
 - **Rank by place and ink,** 100% or 40%. Not by size, weight, colour and capitals at once.
-- **Few words.** Under 25 on the first screen, names not counted. Captions are the same size as the menu.
+- **Few words, but these always:** the name, what they do and where, and a name on every thing, seen without pointing. The stranger the picture, the more it needs them. If the names don't fit by the things, put them in one line or one list on the same screen. Under 25 words, names not counted, the same size as the menu.
 - **Choose the face for a reason** in the subject: a credits block, an instrument, a label, a scoreboard. A neutral grotesk is right only when everything else on the screen could belong to nobody else.
 - Large lines −0.02 to −0.05 em. Small text at 0. Capitals only up to 11 px. Changing numbers are tabular.
 - Small is a style, unreadable is a fault: anything that must be read to use the site is at least 12 px and 4.5:1.

@@ -3,7 +3,7 @@
 Your own page looks better to you than it is. "It works and has no errors" says nothing about whether it is good.
 
 ## Two questions first
-- **Cover the name on the still screen.** Whose could it be? If the answer is "any photographer", "any studio", go back to [idea.md](idea.md). Clean is not an answer.
+- **Cover the name on the still screen.** Whose could it be? If the answer is "any studio", "any shop", go back to [idea.md](idea.md). Clean is not an answer.
 - **Close it, wait a minute, write down what you remember.** It should be a thing or a deed, not "nice type".
 
 ## Look
@@ -22,8 +22,13 @@ Your own page looks better to you than it is. "It works and has no errors" says 
 | Kinds of movement | 1 |
 | Boxes with a border or rounded corners that aren't the work | 0 |
 
+## Do the errand
+Be the visitor from step 1, on a computer and on a phone. Find out what you came for, and book, buy or write. Write down every place where you had to guess, squint, or hunt. Then ask: did the idea help, or did I get past it? Fix those before anything prettier.
+
 ## Use it
-Reach every item, open, close, Back, Escape, Tab, halfway back, fast scroll, slow scroll. In five seconds: whose is it, what are these, what does a click do?
+Reach every item, open, close, next, previous, Back, Escape, Tab, halfway back, fast scroll, slow scroll.
+
+**Read the first still aloud, only the words on it.** Do they say who it is, what they do, where, and what each thing is called? What does a click do? If a stranger would have to point or guess, that is the largest gap, whatever the picture looks like.
 
 ## Ask fresh eyes
 Give a helper with no history only the brief, the stills and the films, and ask: What is the idea, in one sentence? What looks like a template or like AI? What is hard to use? **If it can't say what the content has become and what it does, the idea isn't there.** Make the behaviour clearer, don't add words.
