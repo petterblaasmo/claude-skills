@@ -1,6 +1,6 @@
 # Movement
 
-At rest everything is square, still and complete. The wonder is in the move, and it ends.
+At rest it is calm and complete. One thing may live there, slowly: the hand of a watch, light on a surface. The rest of the wonder is in the move, and it ends.
 
 ## Rules
 
@@ -11,6 +11,7 @@ At rest everything is square, still and complete. The wonder is in the move, and
 5. **Shape lags size.** A bend, a tilt or a blur goes last (use `1 - e³` where size uses `e`). That makes it look like a material.
 6. **Closing goes back the same way,** to the same place, a little quicker.
 7. **It can turn round halfway.** Springs start from where things are now.
+8. **The pace is part of the idea.** A page for someone who waits doesn't let ten items race by in a second, however hard the wheel is spun.
 
 ## Measured
 

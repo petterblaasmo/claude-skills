@@ -2,6 +2,10 @@
 
 Your own page looks better to you than it is. "It works and has no errors" says nothing about whether it is good.
 
+## Two questions first
+- **Cover the name on the still screen.** Whose could it be? If the answer is "any photographer", "any studio", go back to [idea.md](idea.md). Clean is not an answer.
+- **Close it, wait a minute, write down what you remember.** It should be a thing or a deed, not "nice type".
+
 ## Look
 1. Stills of every page at rest, at the user's window size and on a phone. Films of load, scroll, point, open and close, as sheets of frames: `tools/look.mjs`.
 2. Put your first screen beside one from [references.md](references.md), same size. **Which one would you click?** If it's the other, write what it has in things you can measure: size of the main picture, share of empty space, range from dark to light, number of type sizes, how far things move. Fix the largest gap only. Look again.
@@ -22,7 +26,7 @@ Your own page looks better to you than it is. "It works and has no errors" says 
 Reach every item, open, close, Back, Escape, Tab, halfway back, fast scroll, slow scroll. In five seconds: whose is it, what are these, what does a click do?
 
 ## Ask fresh eyes
-Give a helper with no history only the brief, the stills and the films, and ask: What is the idea, in one sentence? What looks like a template or like AI? What is hard to use? **If it can't name the law, the law isn't there.** Make the behaviour clearer, don't add words.
+Give a helper with no history only the brief, the stills and the films, and ask: What is the idea, in one sentence? What looks like a template or like AI? What is hard to use? **If it can't say what the content has become and what it does, the idea isn't there.** Make the behaviour clearer, don't add words.
 
 ## What makes a page look made by AI
 - Large headline, one line under it, a filled button and an outlined one.
@@ -30,6 +34,7 @@ Give a helper with no history only the brief, the stills and the films, and ask:
 - A grotesk headline with one word in italic serif.
 - Cream with terracotta, black with one acid colour, purple to blue, grain over everything.
 - Three equal cards with a hairline and 12 px corners. Pills, icons and badges.
+- **The safe minimal page:** white, small grotesk in black and grey, name to the left, links to the right, a staggered row of pictures.
 - Every section the same height and rhythm, each fading up 20 px as it comes.
 - Running text bands, a round cursor that follows, magnetic buttons, things tilted to look creative.
 - "Crafted with care", "Where X meets Y", "Not just a site. A journey." "Scroll to explore."
