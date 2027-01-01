@@ -37,7 +37,10 @@ const from = [process.cwd() + '/', path.dirname(process.argv[1]) + '/']; try { f
 const get = (...names) => { for (const f of from) for (const m of names) { try { return createRequire(f + 'x.js')(m); } catch {} } };
 const without = what => { console.error(`No ${what} here. Run in this folder: ${process.platform === 'win32' ? 'npm.cmd' : 'npm'} i --no-save playwright-core ffmpeg-static`); process.exit(1); }; // both at once: a second --no-save takes the first away
 const pw = get('playwright', 'playwright-core') ?? without('playwright');
-const ffmpeg = () => { for (const f of ['ffmpeg', get('ffmpeg-static')]) { if (f) try { execFileSync(f, ['-version'], { stdio: 'ignore' }); return f; } catch {} } without('ffmpeg'); };
+const ffmpeg = () => {
+  const own = get('ffmpeg-static'); for (const f of ['ffmpeg', own]) { if (f) try { execFileSync(f, ['-version'], { stdio: 'ignore' }); return f; } catch {} }
+  if (own) { console.error(`ffmpeg-static is here, but not the program itself: npm 12 doesn't fetch it. Run: node "${path.join(path.dirname(own), 'install.js')}"`); process.exit(1); } without('ffmpeg');
+};
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const [w, h] = (opt.size || (opt.phone ? '402x714' : '1440x900')).split('x').map(Number); // 402 x 714: what Safari's bars leave of an iPhone 18 Pro's 402 x 874
 const flags = [...(mode === 'movie' ? ['--disable-smooth-scrolling'] : []), '--enable-gpu', '--ignore-gpu-blocklist', '--mute-audio', '--hide-scrollbars', ...(process.platform === 'darwin' ? ['--use-angle=metal'] : [])];
