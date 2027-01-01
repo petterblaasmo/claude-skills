@@ -1,23 +1,26 @@
-# Twelve sites and ten pieces
+# Twelve sites to take parts from
 
-Used live in December 2026, at 1440 × 900. Learn how they do it. Don't take their world, their verb or their code.
+Used live in December 2026, at 1440 × 900. Take one part from each of three. The last column is what makes people say its name: leave that.
 
-| Site | At rest you see | Verb | Worth studying |
-|---|---|---|---|
-| [jesperlandberg.com](https://jesperlandberg.com) | a ribbon of film in a dark hall | a bulge runs through it | One lamp and one curve stand still in space and the cards pass through them. Four corner words at 10 px, main card 46% of the width. A card grows into a white sheet and its title travels |
-| [pacomepertant.com](https://pacomepertant.com) | a toy of cards round nothing | keeps turning | Only the front card is sharp and lit. A small smiling ball is logo, loader and mascot. About is five lines that light up word by word |
-| [gionatannese.com](https://www.gionatannese.com) | 18 tiny things on a white table | gather | Pictures of 50–65 px in 92% white, each one object that plays. Then a jump to pictures of 470 px, edge to edge |
-| [a24.raviklaassens.com](https://a24.raviklaassens.com) | discs on paper | are taken out and put in | All type comes from film credits. Real light on one object. Words leave before the move and return after it |
-| [brandonyasin.com](https://brandonyasin.com) | a hand of prints on the foot of the window | are dealt and gathered | 43% empty above. Header words stand on the pictures' edges. When one is opened, the others leave first |
-| [gilhuybrecht.com](https://gilhuybrecht.com) | sheets in strict order on black | land | One type size on the whole site. Things tilt only in flight. Pointing dims all other projects to 20% |
-| [artemiilebedev.com](https://artemiilebedev.com) | a screen on a studio wall | cuts and finds focus | A full-screen film with a list that is also its timeline. One white card stays in place on every page |
-| [phantom.land](https://www.phantom.land) | the inside of a dark dome | is lit where you look | Dragging pulls the view back 18%. A pointed cell fills with the picture's own light, and that colour becomes the page |
-| [lorenzodossi.com](https://www.lorenzodossi.com) | one sentence, four short lists, a shard of pottery | short forms open out | The name closes to two letters on scroll |
-| [mariavasilyeva.com](https://www.mariavasilyeva.com) | stamps along a score | is played | A strip of 60 px pictures opens at a playhead. Notes by hand over the print |
-| [meech213.com](https://meech213.com) | a watch | all turns round its centre | Menu words as numerals, two thin hands |
-| [huyml.co](https://huyml.co) | a deck | one card at a time comes up | Facts are out of focus while it moves. About is a year in huge figures, a drawn face and seven funny facts |
+| Site | Body | Light and ground | Words | Opening | Gives it away |
+|---|---|---|---|---|---|
+| [jesperlandberg.com](https://jesperlandberg.com) | wide cards, one ribbon through a curve that stands still. The front one is 46% of the width | black hall, one lamp. Cards are bright on the crest and dark at the sides | four corner words at 10 px, the title on the card | the card grows into a white sheet and its title travels | the bulge in black, over a grid floor |
+| [pacomepertant.com](https://pacomepertant.com) | a spiral that turns and climbs. The front card is 28% | near black. Only the front one is sharp and lit | a name, two words | cards leave one by one | the spiral of round-cornered cards, a smiling ball |
+| [brandonyasin.com](https://brandonyasin.com) | four upright pictures on the foot of the window, the top 43% empty | warm paper, nothing else | 13 px capitals in four columns, on the pictures' edges | the neighbours leave first, then it grows to one side | the signature, the round clock |
+| [gionatannese.com](https://www.gionatannese.com) | a ball of 18 tiny pictures in 92% white, then huge ones edge to edge | white | one narrow bar, one sentence at 72 px | the page comes up from under | tiny objects that all play |
+| [a24.raviklaassens.com](https://a24.raviklaassens.com) | tilted discs on a diagonal, one in front and one coming | paper, real light on one object | film credits: light serif capitals on hairlines | words leave, the disc turns and flies to the title's place | the discs |
+| [gilhuybrecht.com](https://gilhuybrecht.com) | every picture in seven narrow columns, tops in line, the feet a skyline | black | one size, 16 px. Rank only by place and ink | sheets fly out and land flat, tilted only in flight | every screen of every project at once |
+| [artemiilebedev.com](https://artemiilebedev.com) | one film fills the window | cinema | 11 px, all on one white card that never moves | the next film wipes up | the camera crew, the list as a timeline |
+| [phantom.land](https://www.phantom.land) | the inside of a dome of squares, dragged any way | a torch in the dark | 11 px | the picture's own colour floods the window | the dome |
+| [lorenzodossi.com](https://www.lorenzodossi.com) | one sentence and four short lists | white | 28 px and 12 px | panels come over | the shard of pottery that turns |
+| [mariavasilyeva.com](https://www.mariavasilyeva.com) | a strip of 60 px pictures that opens at a playhead | white, hairlines like staves | mono, with notes by hand | grows out of the strip | the score |
+| [meech213.com](https://meech213.com) | pictures round a dial | paper | a very thin, tall face, as numerals | the ring of words turns | the clock hands |
+| [huyml.co](https://huyml.co) | a deck on a diagonal, one card at a time turns to you | light grey | one huge number, small facts that blur while it moves | joins the pack again | the drawn face |
 
-Ten motion pieces at [osmo.supply](https://www.osmo.supply) (3D cards tornado, orbit tiles, crisp loading animation, curved grid, circle marquee, showcase slider, wavy accordion, logo stack loader, liquid glass carousel, infinite dome grid) show the same: strong single-subject pictures graded as one set, a plain arrangement, one number that drives one deformation, and calm within 1.5 s.
+For example: the skyline, hung from the top of the window, in the torch's light, with words like film credits.
+
+Ten motion pieces at [osmo.supply](https://www.osmo.supply) (3D cards tornado, orbit tiles, crisp loading animation, curved grid, circle marquee, showcase slider, wavy accordion, logo stack loader, liquid glass carousel, infinite dome grid) show what all of these have in common: strong pictures of one subject, calm and square at rest, one number that drives one change of shape, and still again within 1.5 s.
 
 ## Studying a site
-Use it, don't look at it. Load, scroll softly and hard, point, open, close, About, phone. Film each and lay out the frames with their times. Measure the main picture, margins, type sizes, the share of empty space, and when each part starts and stops. Then write what the content has become, and its one verb. If you can't, you haven't seen it yet.
+
+Use it, don't look at it. Load, scroll softly and hard, point, open, close, About, phone. Film each and lay out the frames with their times (`look.mjs film`). Measure the front picture, the gaps and margins, where the eye stands, how much is covered, how dark the sides are, where each word stands, and when each part starts and stops. Then build it with the kit and your own pictures, and put the two side by side until the gap is small. Take no code from it.
