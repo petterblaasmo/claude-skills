@@ -29,9 +29,11 @@ const open = {
 };
 const moved = (x, y) => ({ ...home, with: 'home', place: (c, u, v, s) => { const p = home.place(c, u, v, s); return [p[0] + x * s.W, p[1] + y * s.H, p[2]]; } });
 
-let front;
+// A reload, or Back from another site, comes in at the work you left.
+const kept = performance.getEntriesByType('navigation')[0]?.type === 'navigate' ? 0 : +sessionStorage.at || 0; addEventListener('pagehide', () => { if (s) sessionStorage.at = s.at(); });
+let front = null;
 const s = await stage({
-  works, first: 'start', scenes: { start: moved(1, 0), home, open, about: moved(0, .55) },
+  works, first: 'start', front: kept, scenes: { start: moved(1, 0), home, open, about: moved(0, .55) },
   caption: { html: w => w.name, at: [0, 1], off: [0, 10], show: (c, s) => s.scene === 'home' ? c.m : 1 - c.m },
   press: c => { s.picked = c.i; location.hash = '#/' + c.work.id; }, step: d => step(d), close: () => { location.hash = '#/'; },
   frame: (cards, s) => { const id = at(s.front).id; if (page.page === 'home' && id !== front) { front = id; document.querySelectorAll('#index a').forEach(a => a.toggleAttribute('aria-current', a.hash === '#/' + id)); } },

@@ -20,7 +20,7 @@
 //       with: 'home',                      // shares its place along the body with that scene, so nothing runs past on the way there
 //       weight: 6, drift: 0, still: false, // spring of the scroll (4 heavy, 10 light); cards per second by itself; true: the wheel is the page's, a swipe sideways is step
 //     }, open: { still: true, … }, about: {…}, start: {…} },
-//     first: 'home',
+//     first: 'home', front: 0,           // the scene and the card it comes in with
 //     caption: { html: w => w.name, at: [0, 1], off: [0, 10], show: (c, s) => 1, least: 120, side: 16 },   // one element per card, class "cap". at and off can be (c, s) => [x, y] too. Gone by itself when its card is turned away (back: true keeps it), covered or narrower than least
 //     fonts: ['500 18px Inter'],                                                     // loaded before anything is drawn on the cards
 //     mark: { size: [815, 466], draw: (ctx, work, w, h) => {} },                     // drawn on the card itself, bends with it. How light the picture is there, 0 to 1: work.bright at the foot to the left, work.brightEnd to the right, work.brightTop
@@ -92,7 +92,7 @@ export async function stage(o) {
   const cv = o.canvas ?? document.body.appendChild(Object.assign(document.createElement('canvas'), { className: 'stage' }));
   const gl = cv.getContext('webgl2', { antialias: true }); if (!gl) return null; // show the plain list instead
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, works = o.works, n = works.length, NX = 28, NY = 16, N = (NX + 1) * (NY + 1);
-  const s = { W: 1, H: 1, phone: false, t: 0, speed: 0, over: null, scene: o.first ?? 'home', works, cards: [], front: 0 };
+  const s = { W: 1, H: 1, phone: false, t: 0, speed: 0, over: null, scene: o.first ?? 'home', works, cards: [], front: o.front ?? 0 };
   let W2 = 0; const size = () => { const d = Math.min(2, devicePixelRatio || 1), w = cv.clientWidth || innerWidth, h = cv.clientHeight || innerHeight; if (w === s.W && h === s.H && d === W2) return; W2 = d; s.W = w; s.H = h; s.phone = w < 700; cv.width = Math.round(w * d); cv.height = Math.round(h * d); gl.viewport(0, 0, cv.width, cv.height); };
 
   // ---- drawing
@@ -135,7 +135,7 @@ export async function stage(o) {
   }));
 
   // ---- scenes. Each keeps its own place along the body; a change lies as a layer on the one before it
-  const run = {}, leaf = k => { const sc = o.scenes[k], r = sc.with ?? k; return { k, sc, run: run[r] ??= { x: 0, v: 0, aim: 0 } }; }, tail = L => L.b ?? L, each = (L, f) => { if (L.b) each(L.a, f); f(tail(L)); };
+  const run = {}, leaf = k => { const sc = o.scenes[k], r = sc.with ?? k; return { k, sc, run: run[r] ??= { x: o.front ?? 0, v: 0, aim: o.front ?? 0 } }; }, tail = L => L.b ?? L, each = (L, f) => { if (L.b) each(L.a, f); f(tail(L)); };
   let L = leaf(s.scene), from = null;
   const share = (L, c) => { const t = s.t - L.t0 - L.lag * Math.abs(c.i - L.hub); if (t <= 0) return 0; const e = L.w * t; return 1 - (1 + e) * Math.exp(-e); };
   const point = (L, c, u, v, out) => {
