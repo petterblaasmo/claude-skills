@@ -59,12 +59,13 @@ if (opt.into) {
   const has = (x, ...a) => a.some(w => x.includes(w)), parts = ({ light: l, words: w }) => [has(l, 'black', 'dark', 'cinema') ? "ground: '#080808', ink: '#f4f3f0'" : l.startsWith('the colour') ? "ground: w => w.colour, ink: w => w.ink" : `ground: '${has(l, 'white') ? '#fff' : has(l, 'grey') ? '#dcdcda' : '#f1f0ec'}', ink: '#111'`, `words: '${has(w, 'list') ? 'list' : has(w, 'one name', 'huge') ? 'one' : has(w, 'column', 'capitals', 'edge') ? 'columns' : 'corners'}'`, ...(has(w, 'one name', 'huge') ? ['caption: false'] : w === 'on the pictures' || has(w, 'on the card') ? ['caption: { off: [14, -30] }'] : [])].join(', ');
   const top = fs.readFileSync(new URL('start/designs.js', kit), 'utf8').split('export default')[0].replace("'../stage.js'", "'./stage.js'");
   fs.writeFileSync(here('designs.js'), top + 'export default {\n' + dealt.map((o, i) => `${keys.map(k => `  // ${k.padEnd(6)} ${o[k]}`).join('\n')}\n  ${i + 1}: { ${parts(o)},\n    // not drawn yet: size, travel, place, eye, light …\n  },\n`).join('\n') + '};\n');
-  const look = `node "${fileURLToPath(new URL('look.mjs', import.meta.url))}"`, size = '--size <the user\'s window, 1440x900>', port = 8001 + randomInt(900);
+  const tool = f => `node "${fileURLToPath(new URL(f, import.meta.url))}"`, look = tool('look.mjs'), size = '--size <the user\'s window, 1440x900>', port = 8001 + randomInt(900);
   console.log(`
 ${count} empty designs are in ${here('designs.js')}. The rest of the site there works already: opening, next, close, About, keys, phone.
 Now: 1. See what you are up against, and use them yourself. One that waits behind a button needs a picture of its own (look.mjs still, with --do "click:… wait:5000"):
         ${look} board loved.jpg ${sites.slice(0, 4).map(s => s.url).join(' ')} --wait 8000 --cols 2 ${size}
-     2. The user's pictures and words into works.js and index.html. Draw all ${count} in designs.js, as they were dealt, a few lines each. Serve the folder (python3 -m http.server ${port}). An empty one says so on the board:
+     2. The user's pictures and words into works.js and index.html. Draw all ${count} in designs.js, as they were dealt, a few lines each. Serve the folder, and look at them all. An empty one says so on the board:
+        ${tool('serve.mjs')} "${to}" ${port}
         ${look} board all.jpg "http://localhost:${port}/?v={1-${count}}" ${size}
      3. Work on the best bodies, and mend what is broken in four to six of different kinds. Film them (look.mjs movie), number them (look.mjs choose), and show the user.
      4. Ask which number, and end your turn. Finish none of them before they have answered.`);

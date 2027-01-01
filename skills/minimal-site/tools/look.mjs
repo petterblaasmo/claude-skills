@@ -10,7 +10,7 @@
 //
 // choose puts films from movie one after the other, each with its number in a bar under the picture, and makes one picture of them all beside it.
 // Send both to whoever has to choose. Film them all with the same --do, so that the pages differ and the hand doesn't.
-// movie is a real film, 60 frames a second, from the moment the page comes in. It needs ffmpeg. The page's clock, its CSS and its films are moved
+// movie is a real film, 60 frames a second, from the moment the page comes in. It needs ffmpeg, or ffmpeg-static from npm. The page's clock, its CSS and its films are moved
 // one frame at a time, so it is smooth on a slow machine too. Show this to whoever has to choose: a still says nothing about how a page moves.
 // board puts many pages on one sheet, each at rest and caught in the middle of --do. Use it to look at variants side by side. "http://localhost:8000/?v={1-12}" is all twelve.
 // film lays the frames of one movement out on one sheet, each with its time in ms. Use --do load to film the page coming in.
@@ -33,13 +33,11 @@ for (let i = 0; i < args.length; i++) {
 const [mode, ...rest] = plain;
 if (!['still', 'film', 'movie', 'board', 'side', 'choose'].includes(mode)) { console.error(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 20).join('\n')); process.exit(1); }
 
-const find = () => {
-  const from = [process.cwd() + '/', path.dirname(process.argv[1]) + '/'];
-  try { from.push(execSync('npm root -g', { encoding: 'utf8' }).trim() + '/'); } catch {}
-  for (const f of from) for (const m of ['playwright', 'playwright-core']) { try { return createRequire(f + 'x.js')(m); } catch {} }
-  console.error('No playwright here. Run: npm i --no-save playwright-core'); process.exit(1);
-};
-const pw = find();
+const from = [process.cwd() + '/', path.dirname(process.argv[1]) + '/']; try { from.push(execSync('npm root -g', { encoding: 'utf8' }).trim() + '/'); } catch {}
+const get = (...names) => { for (const f of from) for (const m of names) { try { return createRequire(f + 'x.js')(m); } catch {} } };
+const without = what => { console.error(`No ${what} here. Run in this folder: npm i --no-save playwright-core ffmpeg-static`); process.exit(1); }; // both at once: a second --no-save takes the first away
+const pw = get('playwright', 'playwright-core') ?? without('playwright');
+const ffmpeg = () => { for (const f of ['ffmpeg', get('ffmpeg-static')]) { if (f) try { execFileSync(f, ['-version'], { stdio: 'ignore' }); return f; } catch {} } without('ffmpeg'); };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const [w, h] = (opt.phone ? opt.size || '393x852' : opt.size || '1440x900').split('x').map(Number);
 const flags = [...(mode === 'movie' ? ['--disable-smooth-scrolling'] : []), '--enable-gpu', '--ignore-gpu-blocklist', '--mute-audio', '--hide-scrollbars', ...(process.platform === 'darwin' ? ['--use-angle=metal'] : [])];
@@ -112,12 +110,12 @@ try {
     save(out, await page.locator('body').screenshot({ type: 'jpeg', quality: 86 }));
   } else if (mode === 'choose') {
     const [out, ...films] = rest, names = (opt.names || '').split(',').map(x => x.trim()), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'look-')), page = await b.newPage({ viewport: { width: 1600, height: 72 } }), cells = [];
-    const ff = (...a) => { try { execFileSync('ffmpeg', ['-v', 'error', '-y', ...a]); } catch (e) { console.error(e.code === 'ENOENT' ? 'choose needs ffmpeg' : e.message); process.exit(1); } };
+    const bin = ffmpeg(), ff = (...a) => { try { execFileSync(bin, ['-v', 'error', '-y', ...a]); } catch (e) { console.error(e.message); process.exit(1); } };
     for (const [i, f] of films.entries()) {
       const n = i + 1, at = x => path.join(dir, n + x);
       await page.setContent(`<body style="margin:0;padding:0 24px;background:#2b2b2b;color:#fff;font:24px/72px sans-serif"><b style="font-size:36px;margin-right:18px">${n}</b>${names[i] || ''}</body>`); await page.screenshot({ path: at('.png') });
       ff('-i', f, '-i', at('.png'), '-filter_complex', `[0:v]trim=0:${+(opt.secs || 13)},setpts=PTS-STARTPTS,scale=1600:-2,setsar=1[v];[v][1:v]vstack,format=yuv420p`, '-r', '60', '-c:v', 'libx264', '-preset', 'fast', '-crf', '19', at('.mp4'));
-      ff('-ss', '2.4', '-i', f, '-frames:v', '1', '-q:v', '2', at('.jpg')); cells.push([`<b>${n}</b> ${names[i] || ''}`, fs.readFileSync(at('.jpg')).toString('base64')]);
+      for (const t of ['2.4', '1', '0']) if (!fs.statSync(at('.jpg'), { throwIfNoEntry: false })?.size) { try { execFileSync(bin, ['-v', 'quiet', '-y', '-ss', t, '-i', f, '-frames:v', '1', '-q:v', '2', at('.jpg')]); } catch {} } cells.push([`<b>${n}</b> ${names[i] || ''}`, fs.readFileSync(at('.jpg')).toString('base64')]);
     }
     fs.writeFileSync(path.join(dir, 'all.txt'), films.map((_, i) => `file '${i + 1}.mp4'`).join('\n')); fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
     ff('-f', 'concat', '-safe', '0', '-i', path.join(dir, 'all.txt'), '-c', 'copy', '-movflags', '+faststart', out); fs.rmSync(dir, { recursive: true }); console.log(path.resolve(out));
@@ -133,10 +131,9 @@ try {
       await sheet(out, cells, cols, Math.min(w, Math.round(2400 / cols)));
     } else if (mode === 'movie') {
       if (opt.webkit) throw new Error('movie needs Chrome or another Chromium. Use still with --webkit to check Safari.');
-      const [url, out] = rest, page = await open(), T = 1000 / 60, t0 = Date.now(); let n = 0, left = 0; fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
+      const [url, out] = rest, bin = ffmpeg(), page = await open(), T = 1000 / 60, t0 = Date.now(); let n = 0, left = 0; fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
       await page.clock.install({ time: 0 }); await page.clock.pauseAt(1000); await page.addInitScript(hold); await page.goto(url, { waitUntil: 'networkidle' });
-      const cdp = await page.context().newCDPSession(page), ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', '60', '-i', '-', '-vf', "scale='min(1600,iw)':-2", '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
-      ff.on('error', () => { console.error('movie needs ffmpeg'); process.exit(1); });
+      const cdp = await page.context().newCDPSession(page), ff = spawn(bin, ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', '60', '-i', '-', '-vf', "scale='min(1600,iw)':-2", '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
       const pace = async ms => { for (left += ms; left >= T * .5; left -= T) {
         await page.clock.runFor(T); await page.evaluate(([t, x, y]) => nextFrame(t, x, y), [T, ...hand]);
         const { data } = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 93, optimizeForSpeed: true }); if (!ff.stdin.write(Buffer.from(data, 'base64'))) await new Promise(r => ff.stdin.once('drain', r)); n++;

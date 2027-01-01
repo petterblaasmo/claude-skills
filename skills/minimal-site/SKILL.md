@@ -30,4 +30,4 @@ You can't make up what this user finds beautiful, or know which page they will l
 - What must be read is plain, sharp text. Invent no facts.
 - The user's own taste, brand and design system win over all of this.
 
-**The kit:** [`kit/stage.js`](kit/stage.js) draws pictures and films as one bending, lit body, with wheel, drag, keys, opening and phone. [`kit/start/`](kit/start/start.js) is the small site on it. Its line is flat on purpose: that is yours to draw. A page that lies still is better as plain HTML. `look.mjs` takes stills, boards, sheets of frames and real films, with no window on the screen.
+**The kit:** [`kit/stage.js`](kit/stage.js) draws pictures and films as one bending, lit body, with wheel, drag, keys, opening and phone. [`kit/start/`](kit/start/start.js) is the small site on it. Its line is flat on purpose: that is yours to draw. A page that lies still is better as plain HTML. `tools/serve.mjs` serves a folder, films too. `look.mjs` takes stills, boards, sheets of frames and real films, with no window on the screen.
