@@ -19,7 +19,7 @@ Write as you normally do and Claude picks the skill, or type its name, like `/go
 | `audit` | What makes a project slow, costly or cluttered, proven and ranked. Asks before it deletes |
 | `client-request` | A pasted message or email: every ask answered, plus a reply ready to send |
 | `go-live` | Merge and release finished work, then prove it is live |
-| `minimal-site` | A new site or homepage with one strong idea, from the first thought to the phone |
+| `minimal-site` | A new site or homepage mixed from the sites you love: a board of real pages to choose from, then the chosen one finished, phone and all |
 | `polish` | Fix how something looks or moves, in the project's own style |
 | `pr-images` | Before and after images in a PR, without opening a window |
 | `whats-left` | What is really left, checked now, as a short numbered list |
@@ -41,7 +41,7 @@ ln -s "$PWD" ~/.claude/skills/petter
 
 - [`AGENTS.md`](AGENTS.md) is how to work here, for people and agents. [`docs/decisions.md`](docs/decisions.md) is what was tried, and why most of it was left out.
 - A skill goes in when the same request keeps coming back, and only if it does better with the skill than without.
-- Aim for 200 words each. The longest today is 443.
+- Aim for 200 words each. The longest today is 484.
 
 ## License
 

@@ -41,13 +41,16 @@ if (!s) page.flat = '';
 // 4. Addresses decide what is shown, so links, Back and a reload all work. On a real site: one address per work, with the same text in its HTML.
 const fill = w => { $('h1').textContent = w.name; $('.kind').textContent = w.kind; $('#open .text').textContent = w.text; };
 const step = d => { if (s.scene !== 'open') return s.go(d); const i = s.at() + d; s.picked = i; location.hash = '#/' + at(i).id; };
+let keys = false, last; // opened from the list of names: that is where the focus goes back to
 const route = () => {
   const id = location.hash.slice(2), n = works.findIndex(w => w.id === id), was = page.page;
   if (n >= 0) {
+    if (was !== 'open') keys = !!document.activeElement?.closest('#index'); last = id;
     if (was === 'open') { page.turn = ''; setTimeout(() => { fill(works[n]); delete page.turn; }, 200); } else fill(works[n]);
     page.page = 'open'; s?.to('open', s.picked != null && at(s.picked).id === id ? s.picked : s.find(n), { weight: 9, lag: .02 }); $('h1').focus({ preventScroll: true });
   } else if (id === 'about') { page.page = 'about'; s?.to('about', undefined, { weight: 6, lag: .03 }); }
   else { page.page = 'home'; delete page.turn; s?.to('home', undefined, was === 'start' ? { weight: 3.5, lag: .07 } : { weight: 8 }); }
+  if (was === 'open' && n < 0 && keys) setTimeout(() => $(`#index a[href="#/${last}"]`)?.focus({ preventScroll: true }), 60);
   document.title = n >= 0 ? works[n].name + ', Name' : 'Name';
 };
 addEventListener('hashchange', route);

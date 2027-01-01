@@ -1,29 +1,38 @@
-# Mix three, add one line
+# Deal, draw, throw out
 
-## The parts
+**Your first idea is everybody's, and so is your favourite.** Eight chats that knew nothing of each other got the same brief. Of the first four, three drew a golden tiling that you zoom into and two a ribbon that turns round at the edge of the window. Warned against both, the next two made one and the same page: two rows cut by a wave, with the names on the line between them. The last two were dealt twelve designs each, all different, and both chose the same one: a row on the foot of the window under a falling curve.
 
-Three sites that don't resemble each other give one part each.
+So chance thinks first, then you draw, and the user chooses. Each does the part the others can't.
 
-- **Body:** how the pictures stand. A row on the foot of the window, a ribbon through a curve, a spiral, a wall, a pile. Take the kind, not the measurements.
-- **Light and ground:** bare paper. A dark hall with one lamp. Only the nearest thing sharp. The picture's own colour filling the window.
-- **Words:** where they stand and how they look. Four corners, columns on the pictures' edges, names on the pictures, a list that is also the index.
+## The deal
 
-## Your line
+```sh
+node tools/deal.mjs 12 --from jesper,pacome,brandon --not "coil, paper"
+```
 
-The body follows a line that is nobody else's. That line is the idea of the page. Draw it, don't describe it.
+Twelve designs, each in seven parts: body, way, hand, size, near, light, words. Three parts come from three of the sites they love, the rest by lot.
 
-- **Start from the loved body's own line and move it** until you can't say where it came from. Turn it on its side. Stand it on the foot. Open a circle into a climb. Let it come from behind the viewer. Let it run along one side. It needn't bend the pictures: they can lie straight, with the line as the edge they share (`pic` in the kit).
-- **Hold one edge still.** A straight foot under a moving top, or one straight side, makes it a thing and not an effect. What lies level with the eye doesn't move with depth, so put the eye there.
-- It may come from the subject (a coast, a road, a score), as long as the page never explains it.
-- With the kit it is five to seven points, `path([[x, y, z], …])`, in window widths. Change two points, look, change again. A second line is for full speed: calm at rest, larger the harder the wheel is spun.
-- Gentle slopes. A steep one squeezes the picture beside the front one until it looks broken.
+- `--from`: their sites, if they are in [references.md](references.md). Others you study first and write down as rows in a table of your own with the same columns: `--add mine.md`.
+- `--not`: everything they have turned down.
 
-## The board
+## Draw all twelve
 
-1. One page, `?v=1`, `?v=2` and so on. The same pictures and words in all.
-2. First three bodies on two grounds. Then size, and where it stands. Eight to twelve in all.
+1. One page, `?v=1` to `?v=12`, with the same pictures and words. Each is a `place` of a few lines in the kit. Rough, but with the right size, light and words, and it moves.
+2. **As they were dealt, the odd ones too.** "That won't work" isn't known before it is drawn. Where two parts fight, the body wins. Don't trade a part for one you like better: that road leads back to everybody's page.
 3. `look.mjs board`, at the size of the user's own window, at rest and moving, each picture 600 px wide or more. Small, blurry boards gave us the wrong answer.
-4. Throw out the templates below. Give four to six their right size, pictures and names, and show those.
+4. **Throw out for faults, never for taste:** a template (below), what they have said no to, pictures nobody can read, the weaker of two that look alike.
+5. Keep three or four bodies and work on each: move its line, its size, where the window cuts it, which pictures stand side by side. Eight more on a new board.
+6. **Show the user four to six, each of its own kind,** and at least two that you wouldn't have picked. One body in six colours is one. Nobody to ask: `deal.mjs --pick 3,7,11` draws the one to finish.
+
+## The line
+
+Most bodies follow a line. With the kit it is five to seven points, `path([[x, y, z], …])`, in window widths. Change two points, look, change again.
+
+- Move it until you can't say where it came from.
+- **Something holds still:** an edge, an axis, a point, the floor. That makes it a thing and not an effect. What lies level with the eye doesn't move with depth, so put the eye there.
+- Gentle slopes. A steep one squeezes the picture beside the front one until it looks broken.
+- A second line is for full speed: calm at rest, larger the harder the wheel is spun.
+- Pictures needn't bend with it. They can lie straight, and the line only cuts them (`pic` in the kit).
 
 ## What carries a page
 
@@ -36,17 +45,13 @@ The bare shape of a loved site is worth little. These lift it. (Changed one at a
 - **Light that belongs to the room:** a lamp the pictures pass, or focus on the nearest.
 - **Small words with a place:** a name on everything, and four to seven short pieces of text in the corners or on the pictures' edges.
 
-## Ideas every AI has
-
-Four chats got the same brief and knew nothing of each other. Three of them drew **a golden tiling that you zoom into**, and two **a ribbon that turns round at the edge of the window and comes back**. They look clever on a board, and the client had already turned down both. You will think of them too. Leave them, and whatever else came to you first without the user's sites in front of you.
-
 ## Templates, however well they're made
 
 A row with the middle card larger and the sides turned in. Cards with a mirror under them. A wall in perspective. A hollow panorama of equal tiles. Equal tiles bent in mid-window with air around. A barrel or a vase. White-edged prints lying askew on beige. A row that shrinks into specks. Things that float about.
 
 ## When there are no pictures
 
-Then the body is the words, or one thing from the subject, drawn with form and light.
+Then the body is the words, or one thing from the subject, drawn with form and light. Deal the other parts as above.
 
 - List fifteen things that belong to it: tools, gestures, places, the units they count in, words only they use. Throw out the first two ideas. They are the trade's cliché.
 - Take their own sentence literally. For a baker who says "the dough decides", things are ready in their own time.

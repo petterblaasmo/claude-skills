@@ -62,6 +62,15 @@ It started as a clean-up in December 2026. Most of the installed skills had neve
   | "Could someone name the site it came from?" | Close copies 97–98 of 100, mixes 10–77, and the same answer within 5 points each time |
 
   It does find faults, and it knows where a page comes from. So the client chooses, early, from real pages.
+- **Fresh chats have the same idea, and the same favourite.** One brief, seven chats with the new `minimal-site` and one with the old, none of which knew about the others:
+
+  | Chats | What they were told | What they made |
+  |---|---|---|
+  | 4 | To mix loved sites their own way (3), or the old text (1) | A golden tiling that you zoom into: 3 of 4, one of them as a draft. A ribbon that turns round at the window's edge: 2 of 4, one as a draft |
+  | 2 | The same, warned against those two | One and the same page: two rows cut by a wave, the names on the line between |
+  | 2 | Twelve different designs each, drawn by lot | Drew all twelve, and both chose the same one: a row on the foot of the window under a falling curve |
+
+  The second pair came from the text itself: it had named that line and that cut as examples. An example in a skill becomes the answer. The third pair had no such help. So chance can widen what gets drawn, and only the user can choose. That is why `minimal-site` deals, draws and then stops.
 - **Keep some test briefs unseen.** After three rounds the wording fits the briefs it was changed on. Only new ones show if it helps in general.
 - **Test old rules again when the model changes,** and delete those that no longer make a difference.
 
@@ -70,5 +79,5 @@ It started as a clean-up in December 2026. Most of the installed skills had neve
 - Long real sessions, large projects, Windows, and the Norwegian phrases.
 - `client-request` on real emails and screenshots.
 - "Eight frames in a row" in `minimal-site`. It came out of the first real use: spread-out frames had hidden that the picture flickered while it moved. Not tested against the version without it.
-- `minimal-site` on a real brief with real content, on larger sites, with other models, and judged by people. Each site was made once.
+- `minimal-site`: whether the client loves a page that was dealt and drawn this way. Nobody has chosen from such a board yet. Nor is it tried on larger sites, with other models or on a real phone.
 - The rule against sleeping: in the first two days more work ran in the background, but waiting did not go down.

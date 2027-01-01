@@ -6,7 +6,7 @@
 
 At the size of the user's own window and on a phone, in Safari's engine too: the first second, rest, slow, fast, pointed at, opening (at 0.15 and 0.35 s), open, next (0.25 s), closing, closed, About, Back. These are the faults that hide there:
 
-- Text on a picture, or a picture on text, for a moment or for good. Above all on a phone.
+- Text on a picture, or a picture on text, for a moment or for good. Above all on a phone, on the way to the next one: the words wait until the picture has landed.
 - A name cut by the window, running into the next one, touching an edge that slopes, or white on a pale picture.
 - A card that passes through another, or shines through one in front.
 - Things that cross the window on their way to another page. Half-transparent leftovers. A pale picture dimmed to a grey slab.
@@ -26,12 +26,13 @@ On a computer and on a phone, find it out, then book, buy or write. Write down e
 
 ## Use it
 
-Reach every item. Open, close, next, previous, Back, reload, Escape, Tab, arrow keys. Scroll while one is open. Click beside it: nothing unseen may answer. Drag with a mouse and with a finger, and swipe straight across too: that must never open something. Turn round halfway. Scroll hard. Reduced motion. No WebGL.
+Reach every item. Open, close, next, previous, Back, reload, Escape, Tab, arrow keys. Scroll while one is open. Click beside it: nothing unseen may answer. After Escape the focus stands on the name it was opened from. Scroll down and reload, or go away and Back: you are where you were. Drag with a mouse and with a finger, and swipe straight across too: that must never open something. Turn round halfway. Scroll hard. Reduced motion. No WebGL.
 
 ## Count
 
 | | Aim |
 |---|---|
+| Works in the first view, each with its whole name | all of them, or as many as the shape holds |
 | Type sizes on the first screen | 1–2 |
 | Left edges | 4 or fewer |
 | Words, names not counted | under 25 |

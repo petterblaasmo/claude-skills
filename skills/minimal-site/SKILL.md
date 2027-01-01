@@ -5,13 +5,13 @@ description: Design and build a minimal website that can stand beside the sites 
 
 # Minimal site
 
-You can't make up what this user finds beautiful, or know which page they will love. Shapes invented from nothing were turned down one after the other. Close builds of loved sites were not. So mix those, make many, and let the user choose early.
+You can't make up what this user finds beautiful, or know which page they will love. Shapes invented from nothing were turned down one after the other. Close builds of loved sites were not. So mix those by lot, make many, and let the user choose early. Your own favourite is what every other chat makes.
 
 1. **What do they love?** Ask for two or three sites. None: take three from [references.md](references.md). Use each one live. Write down every yes and no they have given, in their words.
 2. **Pictures first:** [pictures.md](pictures.md). They are most of what anyone sees.
 3. **Build the loved ones closely,** with the user's own pictures, as practice that is never published. It shows what carries each one.
-4. **Mix:** [mix.md](mix.md). Body from one, light from another, words from a third, and one new line that is nobody's. Eight or more real pages on one board.
-5. **The user picks** from the four to six without faults, side by side and moving, before you polish any. Nobody to ask: finish the one with the fewest faults, and hand over the board too.
+4. **Deal and draw:** [mix.md](mix.md). Your first idea is everybody's, so chance draws the first twelve: three parts of each from the sites they love, the rest by lot. Twelve real pages on one board.
+5. **Stop, and let the user pick** from four to six without faults, each of its own kind, side by side and moving, before you polish any. Nobody to ask: let the lot pick, and hand over the board too.
 6. **Finish it:** [screen.md](screen.md), [motion.md](motion.md).
 7. **The rest from the same body:** [pages.md](pages.md). Loader, opening, About, phone, and above all what the visitor came to do.
 8. **Hunt for faults** in every state: [check.md](check.md).
@@ -26,4 +26,5 @@ You can't make up what this user finds beautiful, or know which page they will l
 
 **Tools**
 - [`kit/stage.js`](kit/stage.js): pictures and films as one bending, lit body, with wheel, drag, keys, opening and phone. [`kit/start/`](kit/start/start.js) is a small site on it, flat on purpose: the line is yours to draw. A page that lies still is better as plain HTML.
+- `tools/deal.mjs`: draws the first designs by lot.
 - `tools/look.mjs`: stills, boards, sheets of frames and real films, with no window on the screen.
