@@ -27,7 +27,7 @@
 //     ground: '#efefec', lean: .04,                                                  // what haze fades to, so nothing shines through a fading card; how far the eye follows the pointer
 //     loaded: part => {},                                                            // 0 to 1, for a loader
 //     ends: false, press: c => s.to('open', c.i), change: name => {}, frame: (cards, s) => {},   // ends: true stops at the first and the last
-//     step: d => s.go(d), close: () => s.back(),                                     // what the arrow keys and Escape do
+//     step: d => s.go(d), close: () => s.back(),                                     // what the arrow keys and Escape do. Enter presses the one in front
 //   });
 //   s.to('open', i, { weight, lag })  s.back()  s.go(1)  s.at()  s.find(n)  s.spot(c, u, v)  s.wake()
 //   s.W  s.H  s.phone  s.t  s.speed (-1 to 1: how fast the body moves)  s.over  s.scene  s.front  s.picked (the card that was pressed)
@@ -148,14 +148,13 @@ export async function stage(o) {
   // go to another scene, with card i in front there. weight: 11 is a brisk opening, 4 a slow entrance. lag: seconds later for each card further off
   s.to = (k, i, { weight = 11, lag = 0 } = {}) => {
     const now = tail(L); if (k === now.k) { if (i != null) { s.strip = [...s.strip ?? [], Math.round(now.run.aim), i]; now.run.aim = s.picked = i; } return wake(); }
-    const b = leaf(k), r = b.run, at = Math.round(now.run.aim), back = i == null && from?.i != null && k === from.k; s.picked = i ?? (back || now.sc.still ? at : null); s.strip = now.sc.still ? s.strip?.filter(i => Math.abs(i - now.run.x) < .98) : null;
+    const b = leaf(k), r = b.run, at = Math.round(now.run.aim), still = !L.b || share(L, { i: L.hub }) > .985; s.picked = i ?? (now.sc.still ? at : null); s.strip = now.sc.still ? s.strip?.filter(i => Math.abs(i - now.run.x) < .98) : null;
     if (r === now.run) { if (i != null) r.aim = i; } else if (i != null) { r.x = r.aim = i; r.v = 0; }
-    else if (back) { const d = Math.round(now.run.aim - from.i); r.x += d; r.aim += d; } // back to the same place, also when the next project was opened meanwhile
-    else if (!from && k === home) r.x = r.aim = at; // came straight into a project: home starts at that one
-    from = k === home ? null : { k: now.k, i }; L = { a: L, b, t0: s.t, w: calm ? 40 : weight, lag: calm ? 0 : lag, hub: s.picked ?? Math.round(r.x), tmp: new Float64Array(7) };
+    else if (now.sc.still) { r.aim = at; if (still) { r.x = at; r.v = 0; } } // the one you close is the one in front, also when you went on to others. In the middle of a change the body slides there
+    from = k === home ? null : now.k; L = { a: L, b, t0: s.t, w: calm ? 40 : weight, lag: calm ? 0 : lag, hub: s.picked ?? Math.round(r.x), tmp: new Float64Array(7) };
     s.scene = k; cv.style.touchAction = b.sc.still ? 'pan-y' : 'none'; o.change?.(k, s); wake();
   };
-  s.back = () => s.to(from?.k ?? home);
+  s.back = () => s.to(from ?? home);
   s.go = d => { const r = tail(L).run; r.aim = Math.round(r.aim) + d; wake(); };
   s.at = () => Math.round(tail(L).run.aim); // the card that is, or is about to be, in front
   s.find = k => { const x = Math.round(tail(L).run.aim); return x + mod(k - x + Math.floor(n / 2), n) - Math.floor(n / 2); }; // the nearest card that shows work k
@@ -215,7 +214,7 @@ export async function stage(o) {
   const next = () => { raf ||= requestAnimationFrame(t => { raf = 0; draw(t); }); }, wake = s.wake = () => { if (!raf) { last = performance.now(); next(); } };
 
   // ---- the visitor's hand: wheel, drag, finger, keys
-  const live = () => tail(L), px = () => live().sc.travel?.(s) ?? live().sc.size(s)[0];
+  const live = () => tail(L), press = o.press ?? (c => s.scene !== 'open' && o.scenes.open && s.to('open', c.i)), px = () => live().sc.travel?.(s) ?? live().sc.size(s)[0];
   addEventListener('wheel', e => { if (live().sc.still) return; e.preventDefault(); const d = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (e.deltaMode ? 18 : 1); live().run.aim += clamp(d, -400, 400) / px(); wake(); }, { passive: false });
   let grip = null; Object.assign(cv.style, { touchAction: live().sc.still ? 'pan-y' : 'none', userSelect: 'none', webkitUserSelect: 'none', webkitTapHighlightColor: 'transparent' });
   cv.addEventListener('pointerdown', e => { const { clientX: x, clientY: y } = e, l = live(); mouse = [x, y]; grip = { x, y, at: l.run.x, px: l.sc.hold?.(s, x, y) ?? px(), across: null, side: 0, far: 0, v: 0, l: 0, t: e.timeStamp }; cv.setPointerCapture(e.pointerId); wake(); });
@@ -228,11 +227,11 @@ export async function stage(o) {
   const drop = e => {
     const g = grip, r = live().run, up = e.type === 'pointerup'; grip = null; if (!g) return;
     if (g.across != null) { r.v = clamp(g.v, -14, 14); r.aim += r.v * .22; } else if (up && g.side) (o.step ?? s.go)(g.side);
-    else if (up && g.far < 8) { mouse = [e.clientX, e.clientY]; draw(performance.now()); const c = s.over == null ? null : s.cards.find(c => c.i === s.over); if (c) (o.press ?? (c => s.scene !== 'open' && o.scenes.open && s.to('open', c.i)))(c, e); else o.miss?.(e); }
+    else if (up && g.far < 8) { mouse = [e.clientX, e.clientY]; draw(performance.now()); const c = s.over == null ? null : s.cards.find(c => c.i === s.over); if (c) press(c, e); else o.miss?.(e); }
     if (e.pointerType === 'touch') mouse = null; wake();
   };
   cv.addEventListener('pointerup', drop); cv.addEventListener('pointercancel', drop); cv.addEventListener('pointerleave', () => { if (!grip) { mouse = null; wake(); } });
-  addEventListener('keydown', e => { if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return; const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d && !(live().sc.still && /Up|Down/.test(e.key))) { e.preventDefault(); (o.step ?? s.go)(d); } if (e.key === 'Escape' && s.scene !== home) (o.close ?? s.back)(); });
+  addEventListener('keydown', e => { if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return; const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d && !(live().sc.still && /Up|Down/.test(e.key))) { e.preventDefault(); if (!live().sc.still) document.activeElement?.blur(); (o.step ?? s.go)(d); } if (e.key === 'Escape' && s.scene !== home) (o.close ?? s.back)(); if (e.key === 'Enter' && !live().sc.still && document.activeElement === document.body) { const c = s.cards.find(c => c.i === s.at()); if (c) press(c, e); } });
   cv.addEventListener('webglcontextlost', () => { if (s.t > 5) document.hidden ? addEventListener('visibilitychange', () => location.reload(), { once: true }) : location.reload(); }); // a phone takes the graphics back from a page that has been away
   new ResizeObserver(wake).observe(cv); addEventListener('resize', wake);
   size(); wake(); return s;

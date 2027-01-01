@@ -2,7 +2,7 @@
 // Draws the first designs by lot. Asked for an idea, every chat gets the same one. Chance doesn't.
 //
 //   node deal.mjs [12] --from jesper,pacome,brandon [--add mine.md] [--not "coil, paper"] [--seed 7]
-//   node deal.mjs --pick 3,7,11      one of these, when there is no user to ask
+//   node deal.mjs --pick 3,7,11      one of these, only when the user has said that they are away
 //
 // --from: sites in references.md, by a piece of their name. Without it: all of them.
 // --add:  a table of your own with the same columns, for sites that aren't there.

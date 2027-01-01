@@ -8,9 +8,9 @@ a { color: inherit; text-decoration: none } ul { list-style: none } .dim { color
 .cap { white-space: nowrap; overflow: hidden }
 
 header > * { position: fixed; top: 20px; z-index: 2; transition: opacity .25s, visibility .25s }
-.me { left: 20px } .role { left: 25% } nav { left: 50%; display: grid } #index { left: 75% }
+.me { left: 20px } .role { left: 25% } .role span { display: block } nav { left: 50%; display: grid } #index { left: 75% }
 #index a { display: block; opacity: .45; transition: opacity .2s } #index a:hover, #index a[aria-current] { opacity: 1 } #index img { display: none }
-[data-page=open] :is(.role, nav, #index) { opacity: 0; visibility: hidden }
+[data-page=open] :is(.role, nav, #index) { opacity: 0; visibility: hidden } [data-page=home] :is(.role, nav, #index) { transition-delay: .2s, 0s }
 
 /* Words come when the picture has landed, one after the other, and leave at once. */
 main > * { position: fixed; z-index: 2; visibility: hidden; transition: visibility 0s .2s }
@@ -25,7 +25,9 @@ h1 { font: inherit; font-size: 32px; line-height: 36px } .text { font-size: 20px
 
 @media (max-width: 700px) {
   body { font-size: 15px; line-height: 20px }
-  header > * { top: max(16px, env(safe-area-inset-top)) } .me { left: 16px } .role, #index, nav a:last-child { display: none } nav { left: auto; right: 16px }
+  header > * { top: max(16px, env(safe-area-inset-top)) } .me { left: 16px } nav a:last-child { display: none } nav { left: auto; right: 16px }
+  .role { left: 16px; margin-top: 20px } .role span { display: inline } .role span:first-child::after { content: ',' }
+  #index { inset: auto 16px max(8px, env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; gap: 0 14px } #index a { padding: 6px 0 } [data-page=about] #index { opacity: 0; visibility: hidden }
   #open { left: 16px; right: 16px; width: auto; top: calc(72px + 50svh) } #about { left: 16px; right: 16px; width: auto; top: 88px } .go a { padding: 13px 0 }
 }
 @media (prefers-reduced-motion: reduce) { main > * > * { transform: none !important; transition-duration: .15s !important; transition-delay: 0s !important } }

@@ -11,7 +11,7 @@ You can't make up what this user finds beautiful, or know which page they will l
 2. **Pictures first:** [pictures.md](pictures.md). They are most of what anyone sees.
 3. **Build the loved ones closely,** with the user's own pictures, as practice that is never published. It shows what carries each one.
 4. **Deal and draw:** [mix.md](mix.md). Your first idea is everybody's, so chance draws the first twelve: three parts of each from the sites they love, the rest by lot. Twelve real pages on one board.
-5. **Stop, and let the user pick** from four to six without faults, each of its own kind, side by side and moving, before you polish any. Nobody to ask: let the lot pick, and hand over the board too.
+5. **Stop. Your turn ends here,** with four to six faultless pages, each of its own kind, side by side and moving, and one question: which number? Polish nothing first. The lot picks only if they said they're away.
 6. **Finish it:** [screen.md](screen.md), [motion.md](motion.md).
 7. **The rest from the same body:** [pages.md](pages.md). Loader, opening, About, phone, and above all what the visitor came to do.
 8. **Hunt for faults** in every state: [check.md](check.md).

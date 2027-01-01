@@ -22,7 +22,8 @@ Twelve designs, each in seven parts: body, way, hand, size, near, light, words. 
 3. `look.mjs board`, at the size of the user's own window, at rest and moving, each picture 600 px wide or more. Small, blurry boards gave us the wrong answer.
 4. **Throw out for faults, never for taste:** a template (below), what they have said no to, pictures nobody can read, the weaker of two that look alike.
 5. Keep three or four bodies and work on each: move its line, its size, where the window cuts it, which pictures stand side by side. Eight more on a new board.
-6. **Show the user four to six, each of its own kind,** and at least two that you wouldn't have picked. One body in six colours is one. Film each with the same hand (`look.mjs movie`), then `look.mjs choose` numbers them in one film and one picture. Ask one question: which number would you put your name on? Nobody to ask: `deal.mjs --pick 3,7,11` draws the one to finish.
+6. **Show the user four to six, each of its own kind,** and at least two that you wouldn't have picked. One body in six colours is one, and so are two, three and four rows of the same pictures. Say each in five words: if two of them sound alike, one goes. Film each with the same hand (`look.mjs movie`), then `look.mjs choose` numbers them in one film and one picture. Ask one question: which number would you put your name on?
+7. **Then end your turn.** Two chats that had the user there went on by themselves, because nothing stopped them, and finished a page nobody had chosen. Only when the user has said that they are away does `deal.mjs --pick 3,7,11` draw the one to finish.
 
 ## The line
 

@@ -22,7 +22,7 @@ Every page is the same body taking another shape. With the kit each one is a sce
 - The pressed picture comes out of the body, lies flat, and grows to 60–70% of the width on one side. The others leave first, or wait as small prints on the foot. The words come on the empty side when it has landed.
 - Next and previous are the same move, one step on. The one that leaves and the one that comes move as one strip (`s.strip`), so they never cross. The words change while nothing can be read.
 - An open work lies still under the wheel, or the wheel goes through its own pictures. It never pulls the picture away from its words. On a phone a swipe to the side is next.
-- Closing puts it back in its own place in the body, which has gone on if the visitor did.
+- The one you close is the one in front, whole, with its name marked, also after three times next. What stood on the edges comes back when the picture has left the place.
 
 ## A project, product or case
 - Name, one to three sentences, two to four facts, then the pictures: whole, one or two at a time, large. One look at each.
@@ -46,5 +46,5 @@ Every page is the same body taking another shape. With the kit each one is a sce
 ## Phone
 - **The same body, gentler.** Its own line, with pictures 75–90% of the width and a smaller bend, along the way the thumb goes. An open picture lies under the header, with its words below it on clean ground.
 - Take one long picture of the whole phone page: no holes, nothing cut by accident, nothing that touches.
-- Header in two words. Text a step larger against the window. Everything shown on hover elsewhere is written out here.
+- Header in two words, with what they do on the line under. The list of names fits too: as running text at the foot, or over a row that stands on it. Text a step larger against the window. Everything shown on hover elsewhere is written out here.
 - Targets of 44 px, `svh` for heights, safe areas, no sideways page scroll.
