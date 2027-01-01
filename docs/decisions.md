@@ -70,7 +70,7 @@ It started as a clean-up in December 2026. Most of the installed skills had neve
   | 2 | The same, warned against those two | One and the same page: two rows cut by a wave, the names on the line between |
   | 2 | Twelve different designs each, drawn by lot | Drew all twelve, and both chose the same one: a row on the foot of the window under a falling curve |
 
-  The second pair came from the text itself: it had named that line and that cut as examples. An example in a skill becomes the answer. The third pair had no such help. So chance can widen what gets drawn, and only the user can choose. That is why `minimal-site` deals, draws and then stops.
+  The second pair came from the text itself: it had named that line and that cut as examples. An example in a skill becomes the answer. The third pair had no such help. So chance can widen what gets drawn, and only the user can choose. That is why `minimal-site` deals, draws and then stops. A site made this way took 14 to 23 minutes and $4.04 to $5.05, and $3.58 with the old text.
 - **Keep some test briefs unseen.** After three rounds the wording fits the briefs it was changed on. Only new ones show if it helps in general.
 - **Test old rules again when the model changes,** and delete those that no longer make a difference.
 
