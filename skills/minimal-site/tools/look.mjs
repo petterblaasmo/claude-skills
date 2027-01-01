@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // See a page the way a visitor does, without a window on the screen. Needs playwright or playwright-core, and Chrome, Edge or a Chromium from Playwright.
 //
-//   node look.mjs still <url> <out.jpg> [--size 1440x900] [--scale 1] [--wait 1500] [--do "..."] [--phone] [--dark] [--webkit]
-//   node look.mjs film  <url> <out.jpg> [--do "wheel:600"] [--from 0] [--ms 1500] [--frames 12] [--cols 4] [--size 1440x900] [--wait 1500] [--first "..."]
+//   node look.mjs still <url> <out.jpg> [--size 1440x900] [--scale 1] [--wait 3500] [--do "..."] [--phone] [--dark] [--webkit]
+//   node look.mjs film  <url> <out.jpg> [--do "wheel:600"] [--from 0] [--ms 1500] [--frames 12] [--cols 4] [--size 1440x900] [--wait 3500] [--first "..."]
 //   node look.mjs movie <url> <out.mp4> --do "wait:900 wheel:900,800 wait:900 click:700,450 wait:1200 key:Escape wait:900" [--size 1440x900]
-//   node look.mjs board <out.jpg> <url> <url> [...] [--do "wheel:900"] [--cols 4] [--size 1440x900] [--wait 1500]
+//   node look.mjs board <out.jpg> <url> <url> [...] [--do "wheel:900,300"] [--cols 4] [--size 1440x900] [--wait 3500]
 //   node look.mjs side  <out.jpg> <a.jpg> <b.jpg> [...] [--height 700]
 //   node look.mjs choose <out.mp4> <a.mp4> <b.mp4> [...] [--names "one, two"] [--secs 13]
 //
@@ -16,7 +16,7 @@
 // film lays the frames of one movement out on one sheet, each with its time in ms. Use --do load to film the page coming in.
 // --from starts the sheet that many ms into the movement. Frames in a row from its fastest moment: --from 200 --ms 320 --frames 8
 // Steps, separated by spaces: wheel:600  move:700,450  click:700,450  drag:900,300,500,340  key:Escape  wait:500
-// A last number says how many ms it takes: wheel:900,800  move:700,450,600. move and click also take a CSS selector: click:a[href="#/about"]
+// A last number says how many ms it takes: wheel:900,800  move:700,450,600. move and click also take a CSS selector, with single quotes in it: click:a[href='#/about']
 // --first runs steps before the film starts, for example opening a page before filming how it closes.
 import { createRequire } from 'node:module';
 import { execFileSync, execSync, spawn } from 'node:child_process';
@@ -35,7 +35,7 @@ if (!['still', 'film', 'movie', 'board', 'side', 'choose'].includes(mode)) { con
 
 const from = [process.cwd() + '/', path.dirname(process.argv[1]) + '/']; try { from.push(execSync('npm root -g', { encoding: 'utf8' }).trim() + '/'); } catch {}
 const get = (...names) => { for (const f of from) for (const m of names) { try { return createRequire(f + 'x.js')(m); } catch {} } };
-const without = what => { console.error(`No ${what} here. Run in this folder: npm i --no-save playwright-core ffmpeg-static`); process.exit(1); }; // both at once: a second --no-save takes the first away
+const without = what => { console.error(`No ${what} here. Run in this folder: ${process.platform === 'win32' ? 'npm.cmd' : 'npm'} i --no-save playwright-core ffmpeg-static`); process.exit(1); }; // both at once: a second --no-save takes the first away
 const pw = get('playwright', 'playwright-core') ?? without('playwright');
 const ffmpeg = () => { for (const f of ['ffmpeg', get('ffmpeg-static')]) { if (f) try { execFileSync(f, ['-version'], { stdio: 'ignore' }); return f; } catch {} } without('ffmpeg'); };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -58,10 +58,11 @@ const launch = async () => {
 const save = (f, buf) => { fs.mkdirSync(path.dirname(path.resolve(f)), { recursive: true }); fs.writeFileSync(f, buf); console.log(path.resolve(f)); };
 
 // One hand for every mode. pace(ms) lets that much time pass: by waiting, or in a movie by taking the next frame.
-let hand = [w * .8, h * .2];
+// It is on the page from the first step: some sites don't answer the wheel before a pointer has been there.
 const act = async (page, steps, pace = sleep) => {
+  if (!page.hand) { page.hand = [w * .8, h * .2]; if (steps && !opt.phone) await page.mouse.move(...page.hand); }
   const spread = async (ms, f) => { const n = Math.max(1, Math.round(ms / 16.7)); for (let i = 1; i <= n; i++) { await f(i / n, (i - 1) / n); await pace(16.7); } };
-  const ease = t => t * t * (3 - 2 * t), go = (to, ms) => { const a = hand; return spread(ms, t => page.mouse.move(...hand = a.map((x, i) => x + (to[i] - x) * ease(t)))); };
+  const ease = t => t * t * (3 - 2 * t), go = (to, ms) => { const a = page.hand; return spread(ms, t => page.mouse.move(...page.hand = a.map((x, i) => x + (to[i] - x) * ease(t)))); };
   for (const s of (steps || '').match(/(?:[^\s"]|"[^"]*")+/g) ?? []) {
     const k = s.split(':')[0], v = s.slice(k.length + 1), n = v.split(',').map(Number), named = v && n.some(Number.isNaN);
     const spot = async () => { if (!named) return n.slice(0, 2); const r = await page.locator(v).first().boundingBox(); if (!r) throw new Error('Not on the page: ' + v); return [r.x + r.width / 2, r.y + r.height / 2]; };
@@ -70,7 +71,7 @@ const act = async (page, steps, pace = sleep) => {
     else if (k === 'click') { if (v) await go(await spot(), (!named && n[2]) || 250); await page.mouse.down(); await pace(50); await page.mouse.up(); }
     else if (k === 'key') await page.keyboard.press(v);
     else if (k === 'wheel') await spread(n[1] || 110, (t, was) => page.mouse.wheel(0, n[0] * (Math.cos(Math.PI * was) - Math.cos(Math.PI * t)) / 2));
-    else if (k === 'drag') { await go(n.slice(0, 2), 250); await page.mouse.down(); await spread(n[4] || 300, t => page.mouse.move(...hand = [n[0] + (n[2] - n[0]) * t, n[1] + (n[3] - n[1]) * t])); await page.mouse.up(); }
+    else if (k === 'drag') { await go(n.slice(0, 2), 250); await page.mouse.down(); await spread(n[4] || 300, t => page.mouse.move(...page.hand = [n[0] + (n[2] - n[0]) * t, n[1] + (n[3] - n[1]) * t])); await page.mouse.up(); }
     else throw new Error('Unknown step: ' + s);
   }
 };
@@ -100,6 +101,7 @@ const sheet = async (out, cells, cols, cw, text = 12) => {
   await page.evaluate(() => Promise.all([...document.images].map(i => i.decode()))); save(out, await page.screenshot({ type: 'jpeg', quality: 84, fullPage: true }));
 };
 
+const bin = ['movie', 'choose'].includes(mode) && ffmpeg();
 const b = await launch();
 try {
   if (mode === 'side') {
@@ -110,7 +112,7 @@ try {
     save(out, await page.locator('body').screenshot({ type: 'jpeg', quality: 86 }));
   } else if (mode === 'choose') {
     const [out, ...films] = rest, names = (opt.names || '').split(',').map(x => x.trim()), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'look-')), page = await b.newPage({ viewport: { width: 1600, height: 72 } }), cells = [];
-    const bin = ffmpeg(), ff = (...a) => { try { execFileSync(bin, ['-v', 'error', '-y', ...a]); } catch (e) { console.error(e.message); process.exit(1); } };
+    const ff = (...a) => { try { execFileSync(bin, ['-v', 'error', '-y', ...a]); } catch (e) { console.error(e.message); process.exit(1); } };
     for (const [i, f] of films.entries()) {
       const n = i + 1, at = x => path.join(dir, n + x);
       await page.setContent(`<body style="margin:0;padding:0 24px;background:#2b2b2b;color:#fff;font:24px/72px sans-serif"><b style="font-size:36px;margin-right:18px">${n}</b>${names[i] || ''}</body>`); await page.screenshot({ path: at('.png') });
@@ -126,23 +128,23 @@ try {
     const open = async () => { const page = await (await context()).newPage(); page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { const at = m.location().url || ''; if (m.type() === 'error' && !/favicon/.test(at)) errors.push(m.text() + (at ? ' ' + at : '')); }); return page; };
     if (mode === 'board') {
       const [out, ...given] = rest, urls = given.flatMap(u => { const m = u.match(/\{(\d+)-(\d+)\}/); return m ? Array.from({ length: m[2] - m[1] + 1 }, (_, i) => u.replace(m[0], +m[1] + i)) : u; }), cells = [], todo = urls.map((u, i) => [u, i]), cols = +(opt.cols || 4);
-      const work = async () => { for (let t; (t = todo.shift());) { const [u, i] = t, page = await open(), shot = async () => (await page.screenshot({ type: 'jpeg', quality: 88 })).toString('base64'); await page.goto(u, { waitUntil: 'load' }); await sleep(+(opt.wait || 1500)); const name = `${i + 1}. ${u.replace(/^https?:\/\/((localhost|127\.0\.0\.1)(:\d+)?)?/, '')}`; cells[i * 2] = [name, await shot()]; await act(page, opt.do || 'wheel:900'); cells[i * 2 + 1] = [name + ', moving', await shot()]; await page.context().close(); } };
+      const work = async () => { for (let t; (t = todo.shift());) { const [u, i] = t, page = await open(), shot = async () => (await page.screenshot({ type: 'jpeg', quality: 88 })).toString('base64'); await page.goto(u, { waitUntil: 'load' }); await sleep(+(opt.wait || 3500)); const name = `${i + 1}. ${u.replace(/^https?:\/\/((localhost|127\.0\.0\.1)(:\d+)?)?/, '')}`; cells[i * 2] = [name, await shot()]; await act(page, opt.do || 'wheel:900,300'); cells[i * 2 + 1] = [name + ', moving', await shot()]; await page.context().close(); } };
       if (opt.webkit) await work(); else await Promise.all([work(), work(), work(), work()]);
       await sheet(out, cells, cols, Math.min(w, Math.round(2400 / cols)));
     } else if (mode === 'movie') {
       if (opt.webkit) throw new Error('movie needs Chrome or another Chromium. Use still with --webkit to check Safari.');
-      const [url, out] = rest, bin = ffmpeg(), page = await open(), T = 1000 / 60, t0 = Date.now(); let n = 0, left = 0; fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
+      const [url, out] = rest, page = await open(), T = 1000 / 60, t0 = Date.now(); let n = 0, left = 0; fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
       await page.clock.install({ time: 0 }); await page.clock.pauseAt(1000); await page.addInitScript(hold); await page.goto(url, { waitUntil: 'networkidle' });
       const cdp = await page.context().newCDPSession(page), ff = spawn(bin, ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', '60', '-i', '-', '-vf', "scale='min(1600,iw)':-2", '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
       const pace = async ms => { for (left += ms; left >= T * .5; left -= T) {
-        await page.clock.runFor(T); await page.evaluate(([t, x, y]) => nextFrame(t, x, y), [T, ...hand]);
+        await page.clock.runFor(T); await page.evaluate(([t, x, y]) => nextFrame(t, x, y), [T, ...page.hand]);
         const { data } = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 93, optimizeForSpeed: true }); if (!ff.stdin.write(Buffer.from(data, 'base64'))) await new Promise(r => ff.stdin.once('drain', r)); n++;
       } };
       await act(page, opt.do || 'wait:1500 wheel:900,800 wait:1500', pace); ff.stdin.end(); await new Promise(r => ff.on('close', r));
       console.log(path.resolve(out)); console.log(`${n} frames, ${(n / 60).toFixed(1)} s, made in ${Math.round((Date.now() - t0) / 1000)} s`);
     } else {
       const [url, out] = rest, page = await open(), load = opt.do === 'load';
-      if (!load) { await page.goto(url, { waitUntil: 'load' }); await sleep(+(opt.wait || 1500)); await act(page, opt.first); }
+      if (!load) { await page.goto(url, { waitUntil: 'load' }); await sleep(+(opt.wait || 3500)); await act(page, opt.first); }
       if (mode === 'still') { await act(page, opt.do); if (opt.do) await sleep(900); save(out, await page.screenshot({ type: 'jpeg', quality: 88 })); }
       else {
         if (opt.webkit) throw new Error('film needs Chrome or another Chromium. Use still with --webkit to check Safari.');
