@@ -62,7 +62,7 @@ It started as a clean-up in December 2026. Most of the installed skills had neve
   | "Could someone name the site it came from?" | Close copies 97–98 of 100, mixes 10–77, and the same answer within 5 points each time |
 
   It does find faults, and it knows where a page comes from. So the client chooses, early, from real pages.
-- **Fresh chats have the same idea, and the same favourite.** One brief, eight chats with the new `minimal-site` and one with the old, none of which knew about the others:
+- **Fresh chats have the same idea, and the same favourite.** One brief, nine chats with the new `minimal-site` and one with the old, none of which knew about the others:
 
   | Chats | What they were told | What they made |
   |---|---|---|
@@ -70,8 +70,18 @@ It started as a clean-up in December 2026. Most of the installed skills had neve
   | 2 | The same, warned against those two | One and the same page: two rows cut by a wave, the names on the line between |
   | 2 | Twelve different designs each, drawn by lot | Drew all twelve, and both chose the same one: a row on the foot of the window under a falling curve |
   | 1 | The same, and the last choice by lot too | One row wrapped over four lines like text, each line larger than the one above. No other chat had made it |
+  | 1 | The same, and to stop and let the user choose | Dealt twelve, drew none, and finished its own idea: a wall of every picture that bends away over a horizon |
 
   The second pair came from the text itself: it had named that line and that cut as examples. An example in a skill becomes the answer. The third pair had no such help. So chance can widen what gets drawn, and only the user can choose. That is why `minimal-site` deals, draws and then stops. A site made this way took 14 to 23 minutes and $3.82 to $5.05, and $3.58 with the old text.
+- **A rule that seems to go against the request loses.** `minimal-site` said "Stop. Your turn ends here", and three chats of three with the user there finished a page all the same. One gave the reason: "Your skill says to stop and let you choose. You asked for the finished site, so I chose this one myself." Two things changed. The text now says that choosing is how the site gets made. And the tools carry the rule: `deal.mjs` writes twelve empty designs into a small site that works already, `board` names the ones nobody has drawn, and each tool ends with what comes next.
+
+  | | Before | After |
+  |---|---|---|
+  | Drew all twelve it had been dealt | 1 of 3 | 3 of 3 |
+  | Stopped with four to six pages and one question | 0 of 3 | 3 of 3, with five different kinds each |
+  | Time and cost until the user had something to say yes or no to | 13 to 18 min, $3.13 to $3.87 | 13 to 18 min, $2.63 to $3.88 |
+
+  Both changes came at once, so we can't say which of them did it.
 - **Keep some test briefs unseen.** After three rounds the wording fits the briefs it was changed on. Only new ones show if it helps in general.
 - **Test old rules again when the model changes,** and delete those that no longer make a difference.
 
