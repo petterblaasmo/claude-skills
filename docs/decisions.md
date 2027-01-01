@@ -82,6 +82,9 @@ It started as a clean-up in December 2026. Most of the installed skills had neve
   | Time and cost until the user had something to say yes or no to | 13 to 18 min, $3.13 to $3.87 | 13 to 18 min, $2.63 to $3.88 |
 
   Both changes came at once, so we can't say which of them did it.
+
+  One of the three was then given a number and one wish ("it has a bit too much empty space"). It finished that page in 802 s: front page, every project picture, About and phone. It keeps 60 frames a second in Chrome and WebKit, and three chats with no history gave it 24, 27 and 30 of 100 for being taken from another site, where close copies get 97. The number came from whoever ran the test, not from a client.
+- **Try what the text promises.** The kit said that it plays films, and it does. But `look.mjs` showed them standing still, because the skill told chats to serve the folder with Python, whose server can't send a part of a file. One page, one tool: six frames of six alike from Python, moving from `serve.mjs`, and 7 s instead of 21 to film it.
 - **Keep some test briefs unseen.** After three rounds the wording fits the briefs it was changed on. Only new ones show if it helps in general.
 - **Test old rules again when the model changes,** and delete those that no longer make a difference.
 
