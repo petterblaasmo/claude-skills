@@ -6,7 +6,10 @@
 //   node look.mjs movie <url> <out.mp4> --do "wait:900 wheel:900,800 wait:900 click:700,450 wait:1200 key:Escape wait:900" [--size 1440x900]
 //   node look.mjs board <out.jpg> <url> <url> [...] [--do "wheel:900"] [--cols 4] [--size 1440x900] [--wait 1500]
 //   node look.mjs side  <out.jpg> <a.jpg> <b.jpg> [...] [--height 700]
+//   node look.mjs choose <out.mp4> <a.mp4> <b.mp4> [...] [--names "one, two"] [--secs 13]
 //
+// choose puts films from movie one after the other, each with its number in a bar under the picture, and makes one picture of them all beside it.
+// Send both to whoever has to choose. Film them all with the same --do, so that the pages differ and the hand doesn't.
 // movie is a real film, 60 frames a second, from the moment the page comes in. It needs ffmpeg. The page's clock, its CSS and its films are moved
 // one frame at a time, so it is smooth on a slow machine too. Show this to whoever has to choose: a still says nothing about how a page moves.
 // board puts many pages on one sheet, each at rest and caught in the middle of --do. Use it to look at variants side by side.
@@ -16,8 +19,9 @@
 // A last number says how many ms it takes: wheel:900,800  move:700,450,600. move and click also take a CSS selector: click:a[href="#/about"]
 // --first runs steps before the film starts, for example opening a page before filming how it closes.
 import { createRequire } from 'node:module';
-import { execSync, spawn } from 'node:child_process';
+import { execFileSync, execSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 
 const args = process.argv.slice(2), opt = {}, plain = [];
@@ -27,7 +31,7 @@ for (let i = 0; i < args.length; i++) {
   opt[k] = flag ? true : args[++i];
 }
 const [mode, ...rest] = plain;
-if (!['still', 'film', 'movie', 'board', 'side'].includes(mode)) { console.error(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 21).join('\n')); process.exit(1); }
+if (!['still', 'film', 'movie', 'board', 'side', 'choose'].includes(mode)) { console.error(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 20).join('\n')); process.exit(1); }
 
 const find = () => {
   const from = [process.cwd() + '/', path.dirname(process.argv[1]) + '/'];
@@ -92,9 +96,9 @@ const hold = () => {
     c.style.transform = `translate(${x}px,${y}px)`;
   };
 };
-const sheet = async (out, cells, cols, cw) => {
+const sheet = async (out, cells, cols, cw, text = 12) => {
   const page = await b.newPage({ viewport: { width: cols * cw + (cols + 1) * 6, height: 100 } });
-  await page.setContent(`<style>body{margin:0;padding:6px;background:#444;display:grid;grid-template-columns:repeat(${cols},${cw}px);gap:6px}figure{margin:0}figcaption{font:12px/18px sans-serif;color:#fff;overflow:hidden;white-space:nowrap}img{display:block;width:100%}</style>${cells.map(([name, data]) => `<figure><figcaption>${name}</figcaption><img src="data:image/jpeg;base64,${data}"></figure>`).join('')}`);
+  await page.setContent(`<style>body{margin:0;padding:6px;background:#444;display:grid;grid-template-columns:repeat(${cols},${cw}px);gap:6px}figure{margin:0}figcaption{font:${text}px/1.5 sans-serif;color:#fff;overflow:hidden;white-space:nowrap}img{display:block;width:100%}</style>${cells.map(([name, data]) => `<figure><figcaption>${name}</figcaption><img src="data:image/jpeg;base64,${data}"></figure>`).join('')}`);
   await page.evaluate(() => Promise.all([...document.images].map(i => i.decode()))); save(out, await page.screenshot({ type: 'jpeg', quality: 84, fullPage: true }));
 };
 
@@ -106,6 +110,18 @@ try {
     await page.setContent(`<style>body{margin:0;background:#444;display:inline-flex;gap:12px}img{display:block}</style>${src}`);
     await page.evaluate(() => Promise.all([...document.images].map(i => i.decode())));
     save(out, await page.locator('body').screenshot({ type: 'jpeg', quality: 86 }));
+  } else if (mode === 'choose') {
+    const [out, ...films] = rest, names = (opt.names || '').split(',').map(x => x.trim()), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'look-')), page = await b.newPage({ viewport: { width: 1600, height: 72 } }), cells = [];
+    const ff = (...a) => { try { execFileSync('ffmpeg', ['-v', 'error', '-y', ...a]); } catch (e) { console.error(e.code === 'ENOENT' ? 'choose needs ffmpeg' : e.message); process.exit(1); } };
+    for (const [i, f] of films.entries()) {
+      const n = i + 1, at = x => path.join(dir, n + x);
+      await page.setContent(`<body style="margin:0;padding:0 24px;background:#2b2b2b;color:#fff;font:24px/72px sans-serif"><b style="font-size:36px;margin-right:18px">${n}</b>${names[i] || ''}</body>`); await page.screenshot({ path: at('.png') });
+      ff('-i', f, '-i', at('.png'), '-filter_complex', `[0:v]trim=0:${+(opt.secs || 13)},setpts=PTS-STARTPTS,scale=1600:-2,setsar=1[v];[v][1:v]vstack,format=yuv420p`, '-r', '60', '-c:v', 'libx264', '-preset', 'fast', '-crf', '19', at('.mp4'));
+      ff('-ss', '2.4', '-i', f, '-frames:v', '1', '-q:v', '2', at('.jpg')); cells.push([`<b>${n}</b> ${names[i] || ''}`, fs.readFileSync(at('.jpg')).toString('base64')]);
+    }
+    fs.writeFileSync(path.join(dir, 'all.txt'), films.map((_, i) => `file '${i + 1}.mp4'`).join('\n')); fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
+    ff('-f', 'concat', '-safe', '0', '-i', path.join(dir, 'all.txt'), '-c', 'copy', '-movflags', '+faststart', out); fs.rmSync(dir, { recursive: true }); console.log(path.resolve(out));
+    await sheet(out.replace(/\.\w+$/, '') + '.jpg', cells, 2, 1000, 30);
   } else {
     const errors = [], context = () => b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: +(opt.scale || (opt.phone ? 2 : 1)), hasTouch: !!opt.phone, isMobile: !!opt.phone && !opt.webkit, colorScheme: opt.dark ? 'dark' : 'light' });
     const open = async () => { const page = await (await context()).newPage(); page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { const at = m.location().url || ''; if (m.type() === 'error' && !/favicon/.test(at)) errors.push(m.text() + (at ? ' ' + at : '')); }); return page; };

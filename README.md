@@ -41,7 +41,7 @@ ln -s "$PWD" ~/.claude/skills/petter
 
 - [`AGENTS.md`](AGENTS.md) is how to work here, for people and agents. [`docs/decisions.md`](docs/decisions.md) is what was tried, and why most of it was left out.
 - A skill goes in when the same request keeps coming back, and only if it does better with the skill than without.
-- Aim for 200 words each. The longest today is 484.
+- Aim for 200 words each. The longest today is 490.
 
 ## License
 

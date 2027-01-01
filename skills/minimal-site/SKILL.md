@@ -27,4 +27,4 @@ You can't make up what this user finds beautiful, or know which page they will l
 **Tools**
 - [`kit/stage.js`](kit/stage.js): pictures and films as one bending, lit body, with wheel, drag, keys, opening and phone. [`kit/start/`](kit/start/start.js) is a small site on it, flat on purpose: the line is yours to draw. A page that lies still is better as plain HTML.
 - `tools/deal.mjs`: draws the first designs by lot.
-- `tools/look.mjs`: stills, boards, sheets of frames and real films, with no window on the screen.
+- `tools/look.mjs`: stills, boards, sheets of frames, real films, and one numbered film to choose from, with no window on the screen.
