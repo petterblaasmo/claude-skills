@@ -10,7 +10,10 @@ const $ = q => document.querySelector(q), page = document.body.dataset, at = i =
 $('#index').innerHTML = works.map(w => `<li><a href="#/${w.id}"><img src="${w.src}" alt="">${w.name}</a></li>`).join('');
 
 // The front page: the design, or on a phone its own version of it. [x, y, z] in window widths, 0 0 0 is where the front picture stands, z towards you.
-const tall = d.tall ?? body({ rest: path([[-3, 0, 0], [0, 0, 0], [3, 0, 0]]), w: .78, h: .98, gap: .03, at: [.5, .6] }), now = () => innerWidth < 700 ? tall : d;
+// On a phone the row fills what the words leave: 72 px at the top, the names at the foot however many they are, and 34 px for the name under the picture.
+const fit = () => { const foot = $('#index').getBoundingClientRect().top - 34; return body({ rest: path([[-3, 0, 0], [0, 0, 0], [3, 0, 0]]), w: .78, h: Math.min(.98, (foot - 72) / innerWidth), gap: .03, at: [.5, (72 + foot) / 2 / innerHeight] }); };
+let tall = d.tall ?? fit(); if (!d.tall) addEventListener('resize', () => { tall = fit(); });
+const now = () => innerWidth < 700 ? tall : d;
 // What a design leaves out.
 const none = { travel: s => now().size(s)[0], eye: s => [s.W / 2, s.H / 2, s.W], light: () => 1, haze: () => 0, blur: () => 0, pic: (c, u, v) => [u, v], floor: s => s.H * 3, shadow: () => [0, 1e5, 0], hold: s => home.travel(s) };
 const home = { reach: [3, 4], weight: 6, ...d };

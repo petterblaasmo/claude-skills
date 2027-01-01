@@ -198,7 +198,7 @@ export async function stage(o) {
       const gloss = value(L, c, sc => sc.floor ? sc.gloss ?? .3 : 0), floor = gloss > .004 ? value(L, c, sc => sc.floor?.(s) ?? s.H * 1.5) : 0;
       const on = !behind && x1 > 0 && x0 < s.W && y1 > 0 && y0 < s.H; c.k = c.i - R.x; if (!on) { label(c, false); continue; }
       if (mouse && mouse[0] >= x0 && mouse[0] <= x1 && mouse[1] >= y0 && mouse[1] <= y1) for (let j = 0; j < NY; j += 4) for (let i = 0; i < NX; i += 4) { const a = j * (NX + 1) + i, b = a + 4, d = a + 4 * (NX + 1); if (data[a * 9 + 6] < .85 && inside(a, d, b, ...mouse) || inside(b, d, d + 4, ...mouse)) hit = c.i; }
-      const m = c.pic; m.seen = s.t; if (m.on) { if (m.v.paused) m.v.play().catch(() => {}); if (m.fresh || !m.v.requestVideoFrameCallback) { put(m.t, m.v); m.fresh = false; } }
+      const m = c.pic; m.seen = s.t; if (m.v?.paused && !m.no) m.v.play().catch(() => { m.no = true; }); if (m.on && (m.fresh || !m.v.requestVideoFrameCallback)) { put(m.t, m.v); m.fresh = false; } // an iPhone loads nothing of a film before it is asked to play
       const [w, h] = value(L, c, (sc, c) => sc.size(s, c)), crop = cut(c.work, w / h, m.a);
       send(); gl.uniform4f(U.crop, ...crop); gl.uniform2f(U.size, w, h); gl.uniform1f(U.r, value(L, c, sc => sc.round ?? 0)); gl.uniform1f(U.blur, value(L, c, (sc, c) => sc.blur?.(c, s) ?? 0));
       const mk = m.mark ? value(L, c, (sc, c) => sc.mark?.(c, s) ?? 1) : 0; gl.uniform1f(U.marked, mk); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, m.mark ?? blank); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, m.t); if (c.z > 5e5) gl.clear(gl.DEPTH_BUFFER_BIT); // the pressed card, and the one that is open, lies over the others
@@ -207,7 +207,7 @@ export async function stage(o) {
     }
     if (o.caption) s.cards.forEach((c, i) => label(c, true, s.cards.slice(i + 1).filter(c => !c.gone).map(c => c.edge)));
     for (const i of caps.keys()) if (i < i0 || i > i1) label({ i }, false);
-    for (const m of pics) if (m.on && !m.v.paused && m.seen < s.t - .6) m.v.pause();
+    for (const m of pics) if (m.v && !m.v.paused && m.seen < s.t - .6) m.v.pause();
     const over = mouse && Math.abs(s.speed) < .35 ? hit : null; if (over !== s.over) { s.over = over; busy = true; cv.style.cursor = over == null ? '' : 'pointer'; }
     o.frame?.(s.cards, s); if (busy) next();
   };

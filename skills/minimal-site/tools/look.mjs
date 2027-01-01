@@ -39,7 +39,7 @@ const without = what => { console.error(`No ${what} here. Run in this folder: ${
 const pw = get('playwright', 'playwright-core') ?? without('playwright');
 const ffmpeg = () => { for (const f of ['ffmpeg', get('ffmpeg-static')]) { if (f) try { execFileSync(f, ['-version'], { stdio: 'ignore' }); return f; } catch {} } without('ffmpeg'); };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const [w, h] = (opt.phone ? opt.size || '393x852' : opt.size || '1440x900').split('x').map(Number);
+const [w, h] = (opt.size || (opt.phone ? '402x714' : '1440x900')).split('x').map(Number); // 402 x 714: what Safari's bars leave of an iPhone 18 Pro's 402 x 874
 const flags = [...(mode === 'movie' ? ['--disable-smooth-scrolling'] : []), '--enable-gpu', '--ignore-gpu-blocklist', '--mute-audio', '--hide-scrollbars', ...(process.platform === 'darwin' ? ['--use-angle=metal'] : [])];
 // Any headless Chromium that Playwright has downloaded on this computer, newest first. It can be older than the one this version asks for.
 const cached = () => {

@@ -45,6 +45,8 @@ Every page is the same body taking another shape. With the kit each one is a sce
 
 ## Phone
 - **The same body, gentler.** Its own line, with pictures 75–90% of the width and a smaller bend, along the way the thumb goes. An open picture lies under the header, with its words below it on clean ground.
+- The browser's bars take a fifth of the height: Safari leaves 402 × 714 of an iPhone 18 Pro's 402 × 874. At full height everything seems to fit.
+- An iPhone loads nothing of a film before `play()`, and refuses it in Low Power Mode. Keep the still picture under it.
 - Take one long picture of the whole phone page: no holes, nothing cut by accident, nothing that touches.
 - Header in two words, with what they do on the line under. The list of names fits too: as running text at the foot, or over a row that stands on it. Text a step larger against the window. Everything shown on hover elsewhere is written out here.
 - Targets of 44 px, `svh` for heights, safe areas, no sideways page scroll.
