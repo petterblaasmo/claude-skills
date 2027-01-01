@@ -12,7 +12,7 @@
 // Send both to whoever has to choose. Film them all with the same --do, so that the pages differ and the hand doesn't.
 // movie is a real film, 60 frames a second, from the moment the page comes in. It needs ffmpeg. The page's clock, its CSS and its films are moved
 // one frame at a time, so it is smooth on a slow machine too. Show this to whoever has to choose: a still says nothing about how a page moves.
-// board puts many pages on one sheet, each at rest and caught in the middle of --do. Use it to look at variants side by side.
+// board puts many pages on one sheet, each at rest and caught in the middle of --do. Use it to look at variants side by side. "http://localhost:8000/?v={1-12}" is all twelve.
 // film lays the frames of one movement out on one sheet, each with its time in ms. Use --do load to film the page coming in.
 // --from starts the sheet that many ms into the movement. Frames in a row from its fastest moment: --from 200 --ms 320 --frames 8
 // Steps, separated by spaces: wheel:600  move:700,450  click:700,450  drag:900,300,500,340  key:Escape  wait:500
@@ -122,12 +122,13 @@ try {
     fs.writeFileSync(path.join(dir, 'all.txt'), films.map((_, i) => `file '${i + 1}.mp4'`).join('\n')); fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
     ff('-f', 'concat', '-safe', '0', '-i', path.join(dir, 'all.txt'), '-c', 'copy', '-movflags', '+faststart', out); fs.rmSync(dir, { recursive: true }); console.log(path.resolve(out));
     await sheet(out.replace(/\.\w+$/, '') + '.jpg', cells, 2, 1000, 30);
+    console.log('Show the user both now, and ask which number. Then end your turn. Finish none of them before they have answered.');
   } else {
     const errors = [], context = () => b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: +(opt.scale || (opt.phone ? 2 : 1)), hasTouch: !!opt.phone, isMobile: !!opt.phone && !opt.webkit, colorScheme: opt.dark ? 'dark' : 'light' });
     const open = async () => { const page = await (await context()).newPage(); page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { const at = m.location().url || ''; if (m.type() === 'error' && !/favicon/.test(at)) errors.push(m.text() + (at ? ' ' + at : '')); }); return page; };
     if (mode === 'board') {
-      const [out, ...urls] = rest, cells = [], todo = urls.map((u, i) => [u, i]), cols = +(opt.cols || 4);
-      const work = async () => { for (let t; (t = todo.shift());) { const [u, i] = t, page = await open(), shot = async () => (await page.screenshot({ type: 'jpeg', quality: 88 })).toString('base64'); await page.goto(u, { waitUntil: 'load' }); await sleep(+(opt.wait || 1500)); const name = `${i + 1}. ${u.replace(/^https?:\/\/[^/]+/, '')}`; cells[i * 2] = [name, await shot()]; await act(page, opt.do || 'wheel:900'); cells[i * 2 + 1] = [name + ', moving', await shot()]; await page.context().close(); } };
+      const [out, ...given] = rest, urls = given.flatMap(u => { const m = u.match(/\{(\d+)-(\d+)\}/); return m ? Array.from({ length: m[2] - m[1] + 1 }, (_, i) => u.replace(m[0], +m[1] + i)) : u; }), cells = [], todo = urls.map((u, i) => [u, i]), cols = +(opt.cols || 4);
+      const work = async () => { for (let t; (t = todo.shift());) { const [u, i] = t, page = await open(), shot = async () => (await page.screenshot({ type: 'jpeg', quality: 88 })).toString('base64'); await page.goto(u, { waitUntil: 'load' }); await sleep(+(opt.wait || 1500)); const name = `${i + 1}. ${u.replace(/^https?:\/\/((localhost|127\.0\.0\.1)(:\d+)?)?/, '')}`; cells[i * 2] = [name, await shot()]; await act(page, opt.do || 'wheel:900'); cells[i * 2 + 1] = [name + ', moving', await shot()]; await page.context().close(); } };
       if (opt.webkit) await work(); else await Promise.all([work(), work(), work(), work()]);
       await sheet(out, cells, cols, Math.min(w, Math.round(2400 / cols)));
     } else if (mode === 'movie') {

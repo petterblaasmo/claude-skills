@@ -9,7 +9,7 @@ At rest it is calm and complete. The wonder is in the move, and it ends. `kit/st
 3. **One thing leads:** surface, then picture, then title, then words. Words don't move while the surface does. They come when it has landed.
 4. **What was pressed becomes the page,** and its title travels with it. The others step aside. Leave a sliver of the neighbours, so it's clear where you are.
 5. **Shape lags size.** A bend, a tilt or a blur goes last (use `1 - e³` where size uses `e`). That makes it look like a material.
-6. **Closing goes back the same way,** to the same place, a little quicker.
+6. **Closing goes back the same way,** a little quicker, and the one you close is the one in front.
 7. **It can turn round halfway.** Springs start from where things are now.
 8. **Nothing crosses the window on its way.** What isn't needed on the next page sinks, leaves by the nearest side, or goes dark before it moves. Half-transparent leftovers look like a fault.
 9. **Film it** (`look.mjs movie`) and watch it as a stranger. Then look at the frames: one in ten for the whole, and eight in a row from the fastest moment.

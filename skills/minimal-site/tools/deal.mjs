@@ -1,16 +1,19 @@
 #!/usr/bin/env node
 // Draws the first designs by lot. Asked for an idea, every chat gets the same one. Chance doesn't.
 //
-//   node deal.mjs [12] --from jesper,pacome,brandon [--add mine.md] [--not "coil, paper"] [--seed 7]
+//   node deal.mjs [12] --from jesper,pacome,brandon [--add mine.md] [--not "coil, paper"] [--into deal] [--seed 7]
 //   node deal.mjs --pick 3,7,11      one of these, only when the user has said that they are away
 //
 // --from: sites in references.md, by a piece of their name. Without it: all of them.
 // --add:  a table of your own with the same columns, for sites that aren't there.
 // --not:  words. Nothing that holds one of them is dealt. Put everything the user has turned down here.
+// --into: a folder. It gets a small working site, kit/start, with these designs as empty ones in designs.js, for you to draw.
 // Every design gets three parts from three different sites, so that it is related to what they love and nobody can name it,
 // and the rest from the lists below. Nothing in a list comes back before all of it has been used.
 import fs from 'node:fs';
+import path from 'node:path';
 import { randomInt } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
 
 const lists = {
   body: ['one row', 'one column', 'two rows that pass each other', 'a ring, seen from outside', 'a ring, seen from inside', 'a coil', 'a stack that goes away from you, seen a little from above', 'a sheet of rows and columns, larger than the window', 'a fan with its point outside the window', 'two walls with a passage between them', 'a wheel with its hub outside the window', 'leaves on one spine', 'pictures of unlike size that share their edges', 'narrow slices, one of them opening to its full width', 'a turning column with a picture on each face', 'one wide band with no gaps, a single long picture'],
@@ -33,17 +36,36 @@ if (opt.pick) { const a = words(opt.pick); console.log(a[roll(a.length)]); proce
 
 const table = file => { // rows of a markdown table, as { site, body, way, … }
   const rows = fs.readFileSync(file, 'utf8').split('\n').filter(l => l.startsWith('|')).map(l => l.split('|').slice(1, -1).map(x => x.trim())), head = rows[0]?.map(x => x.toLowerCase()) ?? [];
-  return rows.slice(2).map(r => Object.fromEntries(r.map((x, i) => [head[i], x.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')])));
+  return rows.slice(2).map(r => ({ url: r[0].match(/\((https?:[^)]+)\)/)?.[1] ?? 'https://' + r[0], ...Object.fromEntries(r.map((x, i) => [head[i], x.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')])) }));
 };
 const from = words(opt.from), no = words(opt.not), fine = x => x && x !== '—' && !no.some(n => x.toLowerCase().includes(n));
 const sites = [...table(new URL('../references.md', import.meta.url)).filter(s => !from.length || from.some(f => s.site.includes(f))), ...(opt.add ? table(opt.add) : [])];
 if (!sites.length) { console.error('No such site in references.md: ' + opt.from); process.exit(1); }
 
-const keys = Object.keys(lists), decks = {}, draw = (k, all) => { const d = decks[k]?.length ? decks[k] : decks[k] = shuffle(all); return d.pop(); };
+const keys = Object.keys(lists), decks = {}, dealt = [], draw = (k, all) => { const d = decks[k]?.length ? decks[k] : decks[k] = shuffle(all); return d.pop(); };
 for (let n = 1; n <= count; n++) {
   const out = {}, free = shuffle(keys); // the body comes from a loved site every other time
   if (n % 2) free.sort((a, b) => (b === 'body') - (a === 'body')); else free.sort((a, b) => (a === 'body') - (b === 'body'));
   for (const s of shuffle(sites).slice(0, 3)) { const k = free.find(k => !out[k] && fine(s[k])); if (k) out[k] = `${s[k]}  (${s.site})`; }
   for (const k of keys) out[k] ??= draw(k, lists[k].filter(fine)) ?? '—';
-  console.log(`\n${n}`); for (const k of keys) console.log(`   ${k.padEnd(6)} ${out[k]}`);
+  dealt.push(out); console.log(`\n${n}`); for (const k of keys) console.log(`   ${k.padEnd(6)} ${out[k]}`);
+}
+
+if (opt.into) {
+  const to = path.resolve(opt.into), kit = new URL('../kit/', import.meta.url), here = f => path.join(to, f); fs.mkdirSync(to, { recursive: true });
+  if (fs.existsSync(here('designs.js'))) { console.error(`\n${here('designs.js')} is there already. Nothing is written.`); process.exit(1); }
+  for (const f of ['stage.js', 'start/index.html', 'start/start.js', 'start/start.css', 'start/works.js']) fs.writeFileSync(here(path.basename(f)), fs.readFileSync(new URL(f, kit), 'utf8').replace("'../stage.js'", "'./stage.js'"));
+  // What is settled by the words alone is filled in. The drawing isn't.
+  const has = (x, ...a) => a.some(w => x.includes(w)), parts = ({ light: l, words: w }) => [has(l, 'black', 'dark', 'cinema') ? "ground: '#080808', ink: '#f4f3f0'" : l.startsWith('the colour') ? "ground: w => w.colour, ink: w => w.ink" : `ground: '${has(l, 'white') ? '#fff' : has(l, 'grey') ? '#dcdcda' : '#f1f0ec'}', ink: '#111'`, `words: '${has(w, 'list') ? 'list' : has(w, 'one name', 'huge') ? 'one' : has(w, 'column', 'capitals', 'edge') ? 'columns' : 'corners'}'`, ...(has(w, 'one name', 'huge') ? ['caption: false'] : w === 'on the pictures' || has(w, 'on the card') ? ['caption: { off: [14, -30] }'] : [])].join(', ');
+  const top = fs.readFileSync(new URL('start/designs.js', kit), 'utf8').split('export default')[0].replace("'../stage.js'", "'./stage.js'");
+  fs.writeFileSync(here('designs.js'), top + 'export default {\n' + dealt.map((o, i) => `${keys.map(k => `  // ${k.padEnd(6)} ${o[k]}`).join('\n')}\n  ${i + 1}: { ${parts(o)},\n    // not drawn yet: size, travel, place, eye, light …\n  },\n`).join('\n') + '};\n');
+  const look = `node "${fileURLToPath(new URL('look.mjs', import.meta.url))}"`, size = '--size <the user\'s window, 1440x900>', port = 8001 + randomInt(900);
+  console.log(`
+${count} empty designs are in ${here('designs.js')}. The rest of the site there works already: opening, next, close, About, keys, phone.
+Now: 1. See what you are up against, and use them yourself. One that waits behind a button needs a picture of its own (look.mjs still, with --do "click:… wait:5000"):
+        ${look} board loved.jpg ${sites.slice(0, 4).map(s => s.url).join(' ')} --wait 8000 --cols 2 ${size}
+     2. The user's pictures and words into works.js and index.html. Draw all ${count} in designs.js, as they were dealt, a few lines each. Serve the folder (python3 -m http.server ${port}). An empty one says so on the board:
+        ${look} board all.jpg "http://localhost:${port}/?v={1-${count}}" ${size}
+     3. Work on the best bodies, and mend what is broken in four to six of different kinds. Film them (look.mjs movie), number them (look.mjs choose), and show the user.
+     4. Ask which number, and end your turn. Finish none of them before they have answered.`);
 }

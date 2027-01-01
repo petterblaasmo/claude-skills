@@ -7,23 +7,25 @@ So chance thinks first, then you draw, and the user chooses. Each does the part 
 ## The deal
 
 ```sh
-node tools/deal.mjs 12 --from jesper,pacome,brandon --not "coil, paper"
+node tools/deal.mjs 12 --from jesper,pacome,brandon --not "coil, paper" --into deal
 ```
 
-Twelve designs, each in seven parts: body, way, hand, size, near, light, words. Three parts come from three of the sites they love, the rest by lot.
+Twelve designs, each in seven parts: body, way, hand, size, near, light, words. Three parts come from three of the sites they love, the rest by lot. `--into` makes a folder with a small site that works already: opening, next, closing, About, keys, phone. The twelve lie in its `designs.js`, empty.
 
 - `--from`: their sites, if they are in [references.md](references.md). Others you study first and write down as rows in a table of your own with the same columns: `--add mine.md`.
 - `--not`: everything they have turned down.
 
 ## Draw all twelve
 
-1. One page, `?v=1` to `?v=12`, with the same pictures and words. Each is a `place` of a few lines in the kit. Rough, but with the right size, light and words, and it moves.
+1. Their pictures and words go into `works.js` and `index.html`. Then fill in every design in `designs.js`, a few lines each. Rough, but with the right size, light and words. Ten minutes for the lot: none of them has to be good yet.
 2. **As they were dealt, the odd ones too.** "That won't work" isn't known before it is drawn. Where two parts fight, the body wins. Don't trade a part for one you like better: that road leads back to everybody's page.
-3. `look.mjs board`, at the size of the user's own window, at rest and moving, each picture 600 px wide or more. Small, blurry boards gave us the wrong answer.
+3. `look.mjs board all.jpg "http://localhost:8000/?v={1-12}"`, at the size of the user's own window, each picture 600 px wide or more. It names the ones you haven't drawn. Small, blurry boards gave us the wrong answer.
 4. **Throw out for faults, never for taste:** a template (below), what they have said no to, pictures nobody can read, the weaker of two that look alike.
-5. Keep three or four bodies and work on each: move its line, its size, where the window cuts it, which pictures stand side by side. Eight more on a new board.
-6. **Show the user four to six, each of its own kind,** and at least two that you wouldn't have picked. One body in six colours is one, and so are two, three and four rows of the same pictures. Say each in five words: if two of them sound alike, one goes. Film each with the same hand (`look.mjs movie`), then `look.mjs choose` numbers them in one film and one picture. Ask one question: which number would you put your name on?
-7. **Then end your turn.** Two chats that had the user there went on by themselves, because nothing stopped them, and finished a page nobody had chosen. Only when the user has said that they are away does `deal.mjs --pick 3,7,11` draw the one to finish.
+5. Keep three or four bodies and work on each, as `?v=13` and on: move its line, its size, where the window cuts it, which pictures stand side by side. Eight more on a new board. If none of them comes near the sites they love, build one of those closely with their pictures, as practice that is never published. It shows what carries it.
+6. **Choose four to six to show, each of its own kind,** and at least two that you wouldn't have picked. One body in six colours is one, and so are two, three and four rows of the same pictures. Say each in five words: if two of them sound alike, one goes. Look at each at rest, moving and with a work open, and mend what is broken.
+7. Film each with the same hand (`look.mjs movie`), then `look.mjs choose` numbers them in one film and one picture. Show both, and ask one question: which number would you put your name on?
+8. **Then end your turn.** Three chats went on by themselves and finished a page nobody had chosen. One of them wrote: "You asked for the finished site, so I chose this one myself." It had dealt twelve, drawn none, and made what it liked. A site they love is what was asked for, and only they know which one that is. When they have said that they're away, `deal.mjs --pick 3,7,11` draws the one to finish.
+9. **None of them?** Ask which is closest and what it lacks. Deal again with the turned-down kinds in `--not`, or move the closest one six ways, and show a new board.
 
 ## The line
 
