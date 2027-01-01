@@ -9,7 +9,7 @@
 // --not:  words. Nothing that holds one of them is dealt. Put everything the user has turned down here.
 // --into: a folder. It gets a small working site, kit/start, with these designs as empty ones in designs.js, for you to draw.
 // Every design gets three parts from three different sites, so that it is related to what they love and nobody can name it,
-// and the rest from the lists below. Nothing in a list comes back before all of it has been used.
+// and the rest from the lists below. Nothing in a list comes back before all of it has been used, and a site's body comes at most twice in twelve.
 import fs from 'node:fs';
 import path from 'node:path';
 import { randomInt } from 'node:crypto';
@@ -38,15 +38,15 @@ const table = file => { // rows of a markdown table, as { site, body, way, … }
   const rows = fs.readFileSync(file, 'utf8').split('\n').filter(l => l.startsWith('|')).map(l => l.split('|').slice(1, -1).map(x => x.trim())), head = rows[0]?.map(x => x.toLowerCase()) ?? [];
   return rows.slice(2).map(r => ({ url: r[0].match(/\((https?:[^)]+)\)/)?.[1] ?? 'https://' + r[0], ...Object.fromEntries(r.map((x, i) => [head[i], x.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')])) }));
 };
-const from = words(opt.from), no = words(opt.not), fine = x => x && x !== '—' && !no.some(n => x.toLowerCase().includes(n));
+const from = words(opt.from), no = words(opt.not), fine = x => x && x !== '—' && x[0] !== '(' && !no.some(n => x.toLowerCase().includes(n));
 const sites = [...table(new URL('../references.md', import.meta.url)).filter(s => !from.length || from.some(f => s.site.includes(f))), ...(opt.add ? table(opt.add) : [])];
 if (!sites.length) { console.error('No such site in references.md: ' + opt.from); process.exit(1); }
 
-const keys = Object.keys(lists), decks = {}, dealt = [], draw = (k, all) => { const d = decks[k]?.length ? decks[k] : decks[k] = shuffle(all); return d.pop(); };
+const keys = Object.keys(lists), decks = {}, dealt = [], used = {}, often = (k, s) => (used[k + s.site] ?? 0) >= Math.ceil(count / (k === 'body' ? 6 : 4)), draw = (k, all) => { const d = decks[k]?.length ? decks[k] : decks[k] = shuffle(all); return d.pop(); };
 for (let n = 1; n <= count; n++) {
   const out = {}, free = shuffle(keys); // the body comes from a loved site every other time
   if (n % 2) free.sort((a, b) => (b === 'body') - (a === 'body')); else free.sort((a, b) => (a === 'body') - (b === 'body'));
-  for (const s of shuffle(sites).slice(0, 3)) { const k = free.find(k => !out[k] && fine(s[k])); if (k) out[k] = `${s[k]}  (${s.site})`; }
+  for (const s of shuffle(sites).slice(0, 3)) { const k = free.find(k => !out[k] && fine(s[k]) && !often(k, s)); if (k) { out[k] = `${s[k]}  (${s.site})`; used[k + s.site] = (used[k + s.site] ?? 0) + 1; } }
   for (const k of keys) out[k] ??= draw(k, lists[k].filter(fine)) ?? '—';
   dealt.push(out); console.log(`\n${n}`); for (const k of keys) console.log(`   ${k.padEnd(6)} ${out[k]}`);
 }
