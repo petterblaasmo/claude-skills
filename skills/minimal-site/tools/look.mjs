@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// See a page the way a visitor does, without a window on the screen. Needs playwright or playwright-core, and Chrome.
+// See a page the way a visitor does, without a window on the screen. Needs playwright or playwright-core, and Chrome or Edge.
 //
 //   node look.mjs still <url> <out.jpg> [--size 1440x900] [--scale 1] [--wait 1500] [--do "..."] [--phone] [--dark] [--webkit]
 //   node look.mjs film  <url> <out.jpg> [--do "wheel:600"] [--from 0] [--ms 1500] [--frames 12] [--cols 4] [--size 1440x900] [--wait 1500] [--first "..."]
@@ -32,8 +32,14 @@ const find = () => {
 const pw = find();
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const [w, h] = (opt.phone ? opt.size || '393x852' : opt.size || '1440x900').split('x').map(Number);
-const launch = () => opt.webkit ? pw.webkit.launch()
-  : pw.chromium.launch({ channel: 'chrome', args: ['--enable-gpu', '--ignore-gpu-blocklist', '--mute-audio', '--hide-scrollbars', ...(process.platform === 'darwin' ? ['--use-angle=metal'] : [])] }).catch(() => pw.chromium.launch());
+const flags = ['--enable-gpu', '--ignore-gpu-blocklist', '--mute-audio', '--hide-scrollbars', ...(process.platform === 'darwin' ? ['--use-angle=metal'] : [])];
+const launch = async () => {
+  if (opt.webkit) return pw.webkit.launch();
+  // Edge is on every Windows PC, Chrome isn't. Last comes the Chromium that Playwright can download.
+  const why = [];
+  for (const o of [{ channel: 'chrome', args: flags }, { channel: 'msedge', args: flags }, {}]) { try { return await pw.chromium.launch(o); } catch (e) { why.push(e.message.split('\n')[0]); } }
+  console.error(['No browser would start. Install Chrome, or run: npx playwright-core install chromium', ...why].join('\n')); process.exit(1);
+};
 const save = (f, buf) => { fs.mkdirSync(path.dirname(path.resolve(f)), { recursive: true }); fs.writeFileSync(f, buf); console.log(path.resolve(f)); };
 
 const act = async (page, steps) => {
@@ -65,7 +71,7 @@ try {
     if (!load) { await page.goto(url, { waitUntil: 'load' }); await sleep(+(opt.wait || 1500)); await act(page, opt.first); }
     if (mode === 'still') { await act(page, opt.do); if (opt.do) await sleep(900); save(out, await page.screenshot({ type: 'jpeg', quality: 88 })); }
     else {
-      if (opt.webkit) throw new Error('film needs Chrome. Use still with --webkit to check Safari.');
+      if (opt.webkit) throw new Error('film needs Chrome or Edge. Use still with --webkit to check Safari.');
       const cdp = await ctx.newCDPSession(page), got = [];
       cdp.on('Page.screencastFrame', f => { got.push([f.metadata.timestamp * 1000, f.data]); cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {}); });
       await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 72, maxWidth: w, maxHeight: h }); await sleep(120);
