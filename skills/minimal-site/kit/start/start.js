@@ -20,11 +20,12 @@ const now = s => s.phone ? tall : wide;
 const home = { size: s => now(s).size(s), travel: s => now(s).travel(s), place: (c, u, v, s) => now(s).place(c, u, v, s), eye: s => [s.W / 2, s.H / 2, s.W], reach: [3, 4], weight: 6 };
 
 // 3. An open work: the same body, where the front picture has become a large flat one and the others stand aside.
+//    Going to the next, the one that leaves and the one that comes move as one strip, so they never cross.
 const large = s => s.phone ? [16, 56, s.W - 32, s.H * .5] : [s.W * .32, 20, s.W * .68 - 20, s.H - 40];
 const open = {
-  size: (s, c) => { const b = large(s), a = home.size(s), t = clamp(Math.abs(c?.k ?? 0)); return [mix(b[2], a[0], t), mix(b[3], a[1], t)]; },
-  place: (c, u, v, s) => { const b = large(s), q = home.place(c, u, v, s), t = clamp(Math.abs(c.k)); return [mix(b[0] + u * b[2], q[0] + Math.sign(c.k) * s.W, t), mix(b[1] + v * b[3], q[1], t), 0]; },
-  travel: s => s.W * .4, reach: [1, 1], weight: 9,
+  size: (s, c) => { const b = large(s), a = home.size(s), t = c && s.strip?.includes(c.i) ? 0 : clamp(Math.abs(c?.k ?? 0)); return [mix(b[2], a[0], t), mix(b[3], a[1], t)]; },
+  place: (c, u, v, s) => { const b = large(s), q = home.place(c, u, v, s), t = clamp(Math.abs(c.k)); if (s.strip?.includes(c.i)) return [b[0] + u * b[2], b[1] + v * b[3] + c.k * (s.H + 20), 0]; return [mix(b[0] + u * b[2], q[0] + Math.sign(c.k) * s.W, t), mix(b[1] + v * b[3], q[1], t), 0]; },
+  still: true, reach: [1, 1], weight: 9,
 };
 const moved = (x, y) => ({ ...home, with: 'home', place: (c, u, v, s) => { const p = home.place(c, u, v, s); return [p[0] + x * s.W, p[1] + y * s.H, p[2]]; } });
 

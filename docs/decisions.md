@@ -49,7 +49,19 @@ It started as a clean-up in December 2026. Most of the installed skills had neve
 - **Taking out personal details changes behaviour.** With the owner's name gone from `client-request`, replies came out in nynorsk. The general form, "Norwegian means bokmål, unless the user writes nynorsk", fixed it.
 - **A plugin can't ship rules files,** only hooks that print them.
 - **Short tests are too easy.** Eight mistakes from real sessions were rebuilt as short tests. All passed, with and without this setup. The real ones came late in long sessions.
-- **Design can be judged blind.** A helper that gets two sites without knowing which is which finds real faults, and two judges often name the same first one. But one verdict is thin: the same two sites won narrowly once each. Ask twice.
+- **Design can't be chosen by an AI.** The blind jury that chose `minimal-site` in December measured the wrong thing. On nine pages one client had said yes or no to (three loved, six turned down), at full size, the same kind of jury put every loved page below every turned-down one: 72 of 72 pairs in four runs. It rewards a clever concept. What it can do is below.
+
+  | An AI was asked | Loved page above turned-down page. A coin gets 50% |
+  |---|---|
+  | Score it as an awards jury would | 0 of 72 |
+  | Order them by what this client will love, with pictures of the sites the client loves | 44 of 54 (81%) |
+  | The same, and the client's wishes in words | 42 of 54 (78%) |
+  | The same two, with ten new pages in the pile | 14 of 36 (39%) and 19 of 36 (53%) |
+  | One page held back, shown the piles of yes and no with the client's words, 14 pages | 20.5 of 33 (62%) |
+  | The second row, but with frames 372 px wide | 98% and 91%. Blurry pictures gave a better number, and a false one |
+  | "Could someone name the site it came from?" | Close copies 97–98 of 100, mixes 10–77, and the same answer within 5 points each time |
+
+  It does find faults, and it knows where a page comes from. So the client chooses, early, from real pages.
 - **Keep some test briefs unseen.** After three rounds the wording fits the briefs it was changed on. Only new ones show if it helps in general.
 - **Test old rules again when the model changes,** and delete those that no longer make a difference.
 

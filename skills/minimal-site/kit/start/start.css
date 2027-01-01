@@ -1,6 +1,6 @@
 /* Wiring, not design: face, sizes, colours and places are yours to choose. */
 * { box-sizing: border-box; margin: 0; padding: 0 }
-html, body { height: 100%; overflow: hidden; overscroll-behavior: none }
+html, body { height: 100%; overflow: hidden }
 body { font: 500 14px/18px system-ui, sans-serif; background: #ddd; color: #111; -webkit-font-smoothing: antialiased }
 a { color: inherit; text-decoration: none } ul { list-style: none } .dim { color: color-mix(in srgb, currentColor 55%, transparent) }
 :focus-visible { outline: 1.5px solid; outline-offset: 3px } h1:focus { outline: 0 }
@@ -21,7 +21,7 @@ main > * > * { opacity: 0; transform: translateY(14px); transition: opacity .2s,
 #open > :nth-child(2) { --i: 1 } #open > :nth-child(3) { --i: 2 } #open > :nth-child(4) { --i: 3 }
 #open { left: 20px; top: 50%; width: 27% } #about { left: 25%; top: 30%; width: min(620px, 55%) }
 h1 { font: inherit; font-size: 32px; line-height: 36px } .text { font-size: 20px; line-height: 27px; margin: 16px 0 }
-.go { display: flex; gap: 20px } .go a { padding: 8px 0 }
+.go { display: flex; gap: 20px } .go a { padding: 8px 0 } .mail { display: inline-block; padding: 13px 0 }
 
 @media (max-width: 700px) {
   body { font-size: 15px; line-height: 20px }

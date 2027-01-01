@@ -12,7 +12,7 @@ Three sites that don't resemble each other give one part each.
 
 The body follows a line that is nobody else's. That line is the idea of the page. Draw it, don't describe it.
 
-- **Start from the loved body's own line and move it** until you can't say where it came from. Turn it on its side. Stand it on the foot. Open a circle into a climb. Let it come from behind the viewer. Let it run along one side.
+- **Start from the loved body's own line and move it** until you can't say where it came from. Turn it on its side. Stand it on the foot. Open a circle into a climb. Let it come from behind the viewer. Let it run along one side. It needn't bend the pictures: they can lie straight, with the line as the edge they share (`pic` in the kit).
 - **Hold one edge still.** A straight foot under a moving top, or one straight side, makes it a thing and not an effect. What lies level with the eye doesn't move with depth, so put the eye there.
 - It may come from the subject (a coast, a road, a score), as long as the page never explains it.
 - With the kit it is five to seven points, `path([[x, y, z], …])`, in window widths. Change two points, look, change again. A second line is for full speed: calm at rest, larger the harder the wheel is spun.
@@ -35,6 +35,10 @@ The bare shape of a loved site is worth little. These lift it. (Changed one at a
 - **It stands on something,** is cut by the window, or fills it from top to bottom. Hung in the middle with air all round, it loses.
 - **Light that belongs to the room:** a lamp the pictures pass, or focus on the nearest.
 - **Small words with a place:** a name on everything, and four to seven short pieces of text in the corners or on the pictures' edges.
+
+## Ideas every AI has
+
+Four chats got the same brief and knew nothing of each other. Three of them drew **a golden tiling that you zoom into**, and two **a ribbon that turns round at the edge of the window and comes back**. They look clever on a board, and the client had already turned down both. You will think of them too. Leave them, and whatever else came to you first without the user's sites in front of you.
 
 ## Templates, however well they're made
 

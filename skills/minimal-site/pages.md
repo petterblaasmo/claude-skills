@@ -20,7 +20,8 @@ Every page is the same body taking another shape. With the kit each one is a sce
 
 ## Opening one
 - The pressed picture comes out of the body, lies flat, and grows to 60–70% of the width on one side. The others leave first, or wait as small prints on the foot. The words come on the empty side when it has landed.
-- Next and previous are the same move, one step on. The words change while nothing can be read.
+- Next and previous are the same move, one step on. The one that leaves and the one that comes move as one strip (`s.strip`), so they never cross. The words change while nothing can be read.
+- An open work lies still under the wheel, or the wheel goes through its own pictures. It never pulls the picture away from its words. On a phone a swipe to the side is next.
 - Closing puts it back in its own place in the body, which has gone on if the visitor did.
 
 ## A project, product or case

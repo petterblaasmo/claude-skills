@@ -81,7 +81,7 @@ const hold = () => {
     for (const a of document.getAnimations()) {
       if (a.timeline !== document.timeline || a.playState === 'finished') continue;
       if (!seen.has(a)) { a.pause(); seen.set(a, 0); }
-      const at = seen.get(a) + ms, end = a.effect.getComputedTiming().endTime; seen.set(a, at); if (at >= end) a.finish(); else a.currentTime = at;
+      const at = seen.get(a) + ms, end = a.effect.getComputedTiming().endTime; seen.set(a, at); if (at > end - .01) a.finish(); else a.currentTime = at;
     }
     for (const v of document.querySelectorAll('video')) {
       if (!v.paused) { v.goes = true; pause.call(v); } if (!v.goes || v.readyState < 2) continue;
