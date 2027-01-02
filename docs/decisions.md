@@ -84,6 +84,17 @@ It started as a clean-up in December 2026. Most of the installed skills had neve
   Both changes came at once, so we can't say which of them did it.
 
   One of the three was then given a number and one wish ("it has a bit too much empty space"). It finished that page in 802 s: front page, every project picture, About and phone. It keeps 60 frames a second in Chrome and WebKit, and three chats with no history gave it 24, 27 and 30 of 100 for being taken from another site, where close copies get 97. The number came from whoever ran the test, not from a client.
+- **Mixed by lot isn't loved either.** One client saw six pages dealt and drawn this way, and then a seventh, finished. They found every one clearly weaker than the sites they had sent. Side by side, the difference is in plain things, not in craft:
+
+  | | The three close builds they love | Ours |
+  |---|---|---|
+  | The pictures | All one size. One looks smaller only because it stands further away | Change size by a rule of their own, or are cut |
+  | The shape of the page | One, and it can be said in three words | Two or three ideas at once |
+  | The words | A name here and there | Lists of them |
+
+  Two more close builds, with the same pictures and the same care, were not among the loved ones. Both break the first line. This is read out of twelve pages afterwards, so it's a guess until it has been tried.
+
+  Another pattern in what this client has said: films of new ideas got a no. Trials on a live page, where they could change something themselves, got a choice. So the next try is a live page that crosses the loved builds with each other, and the client moves the point between them. Three chats with no history were asked where each page came from, 0 to 100: close copies 96 and 97, the three crosses 15, 32 and 45. White ground instead of the loved site's cream took one cross from 52 to 42. Another line of words at the top did nothing for it (50 and 52).
 - **Try what the text promises.** The kit said that it plays films, and it does. But `look.mjs` showed them standing still, because the skill told chats to serve the folder with Python, whose server can't send a part of a file. One page, one tool: six frames of six alike from Python, moving from `serve.mjs`, and 7 s instead of 21 to film it.
 - **Run the tools on the other system before you say they work there.** On Windows `deal`, `board`, `still` and `film` of `minimal-site` worked at the first try, and the films to choose from didn't: no ffmpeg. `look.mjs` now takes `ffmpeg-static` from npm too. The same test showed two faults that were ours on every system. Pictures were taken after 1.5 s, while the starter site needs 3.3 s to settle. And one loved site stood still on the board, because it doesn't answer the wheel before a pointer has been on the page.
 - **A phone-sized window isn't a phone.** `minimal-site` was checked at 393 × 852 in Chrome and WebKit, and all was well. In Safari on iOS 27.2, in the simulator, the names lay on top of the list at the foot, because the browser's bars leave only 714 of 874 px. And no film on a card started, because iOS loads nothing of a film before it is asked to play. Both are mended and looked at again there, and `look.mjs --phone` now has that height. Still not tried on a phone in the hand.
@@ -95,5 +106,5 @@ It started as a clean-up in December 2026. Most of the installed skills had neve
 - Long real sessions, large projects, Windows, and the Norwegian phrases.
 - `client-request` on real emails and screenshots.
 - "Eight frames in a row" in `minimal-site`. It came out of the first real use: spread-out frames had hidden that the picture flickered while it moved. Not tested against the version without it.
-- `minimal-site`: whether the client loves a page that was dealt and drawn this way. Nobody has chosen from such a board yet. Nor is it tried on larger sites, with other models or on a real phone.
+- `minimal-site`: whether crosses that the client moves do better than pages dealt by lot, which did not. Until that is known, the text still teaches the lot, and it shouldn't be merged. Nor is it tried on larger sites, with other models or on a real phone.
 - The rule against sleeping: in the first two days more work ran in the background, but waiting did not go down.
