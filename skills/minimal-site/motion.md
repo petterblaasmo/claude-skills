@@ -1,6 +1,6 @@
 # Movement
 
-At rest it is calm and complete. One thing may live there, slowly: the hand of a watch, light on a surface. The rest of the wonder is in the move, and it ends.
+At rest it is calm and complete. The wonder is in the move, and it ends. `kit/stage.js` does rules 1, 2, 4, 6 and 7 for you.
 
 ## Rules
 
@@ -9,9 +9,10 @@ At rest it is calm and complete. One thing may live there, slowly: the hand of a
 3. **One thing leads:** surface, then picture, then title, then words. Words don't move while the surface does. They come when it has landed.
 4. **What was pressed becomes the page,** and its title travels with it. The others step aside. Leave a sliver of the neighbours, so it's clear where you are.
 5. **Shape lags size.** A bend, a tilt or a blur goes last (use `1 - e³` where size uses `e`). That makes it look like a material.
-6. **Closing goes back the same way,** to the same place, a little quicker.
+6. **Closing goes back the same way,** a little quicker, and the one you close is the one in front.
 7. **It can turn round halfway.** Springs start from where things are now.
-8. **The pace is part of the idea.** A courier and a watchmaker don't move alike, however hard the wheel is spun. Decide how fast things may go by, and hold it.
+8. **Nothing crosses the window on its way.** What isn't needed on the next page sinks, leaves by the nearest side, or goes dark before it moves. Half-transparent leftovers look like a fault.
+9. **Film it** (`look.mjs movie`) and watch it as a stranger. Then look at the frames: one in ten for the whole, and eight in a row from the fastest moment.
 
 ## Measured
 
@@ -32,7 +33,7 @@ Ten sites, filmed at 60 frames a second. Start here, then look at your own film.
 
 Slow is allowed when every step says one thing (2.4 s in one of them). Fast and everything at once is what feels cheap.
 
-## Code to start from
+## Without the kit
 
 ```js
 // Critically damped spring, exact for any frame length. w = 5..15 per second.
@@ -52,18 +53,11 @@ const frame = now => {
 };
 const wake = () => { if (!awake) { awake = true; last = performance.now(); requestAnimationFrame(frame); } };
 addEventListener('scroll', wake, { passive: true });
-
-// One lamp, fixed in the window: a card is lit as it passes.
-const lamp = x => 0.35 + 0.65 * Math.exp(-(((x - innerWidth * 0.4) / (innerWidth * 0.38)) ** 2));
-
-// Opening: one number from the card's place to the page's place.
-const mix = (a, b, t) => a + (b - a) * t;
-const place = (card, page, e) => ({ x: mix(card.x, page.x, e), y: mix(card.y, page.y, e), w: mix(card.w, page.w, e), h: mix(card.h, page.h, e), bend: 1 - e ** 3 });
 ```
 
 ## Craft
 
-- Move `transform` and `opacity`, or draw everything in one canvas. Never width, height or top. Bends, light on a surface and depth need WebGL: one canvas, a small mesh per picture, text kept as HTML.
+- Move `transform` and `opacity`, or draw everything in one canvas. Never width, height or top. Bends, light and depth need the canvas. Text stays HTML, or is drawn on the card when it should bend with it.
 - Pixel ratio 2 at most. The loop sleeps when nothing moves. Pictures are decoded before they fly.
 - Real links, real buttons, real addresses. Back, Escape, arrow keys and Tab work, and focus is visible.
 - `prefers-reduced-motion`: the same states with a 150 ms fade.

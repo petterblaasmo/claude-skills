@@ -49,7 +49,55 @@ It started as a clean-up in December 2026. Most of the installed skills had neve
 - **Taking out personal details changes behaviour.** With the owner's name gone from `client-request`, replies came out in nynorsk. The general form, "Norwegian means bokmål, unless the user writes nynorsk", fixed it.
 - **A plugin can't ship rules files,** only hooks that print them.
 - **Short tests are too easy.** Eight mistakes from real sessions were rebuilt as short tests. All passed, with and without this setup. The real ones came late in long sessions.
-- **Design can be judged blind.** A helper that gets two sites without knowing which is which finds real faults, and two judges often name the same first one. But one verdict is thin: the same two sites won narrowly once each. Ask twice.
+- **Design can't be chosen by an AI.** The blind jury that chose `minimal-site` in December measured the wrong thing. On nine pages one client had said yes or no to (three loved, six turned down), at full size, the same kind of jury put every loved page below every turned-down one: 72 of 72 pairs in four runs. It rewards a clever concept. What it can do is below.
+
+  | An AI was asked | Loved page above turned-down page. A coin gets 50% |
+  |---|---|
+  | Score it as an awards jury would | 0 of 72 |
+  | Order them by what this client will love, with pictures of the sites the client loves | 44 of 54 (81%) |
+  | The same, and the client's wishes in words | 42 of 54 (78%) |
+  | The same two, with ten new pages in the pile | 14 of 36 (39%) and 19 of 36 (53%) |
+  | One page held back, shown the piles of yes and no with the client's words, 14 pages | 20.5 of 33 (62%) |
+  | The second row, but with frames 372 px wide | 98% and 91%. Blurry pictures gave a better number, and a false one |
+  | "Could someone name the site it came from?" | Close copies 97–98 of 100, mixes 10–77, and the same answer within 5 points each time |
+
+  It does find faults, and it knows where a page comes from. So the client chooses, early, from real pages.
+- **Fresh chats have the same idea, and the same favourite.** One brief, nine chats with the new `minimal-site` and one with the old, none of which knew about the others:
+
+  | Chats | What they were told | What they made |
+  |---|---|---|
+  | 4 | To mix loved sites their own way (3), or the old text (1) | A golden tiling that you zoom into: 3 of 4, one of them as a draft. A ribbon that turns round at the window's edge: 2 of 4, one as a draft |
+  | 2 | The same, warned against those two | One and the same page: two rows cut by a wave, the names on the line between |
+  | 2 | Twelve different designs each, drawn by lot | Drew all twelve, and both chose the same one: a row on the foot of the window under a falling curve |
+  | 1 | The same, and the last choice by lot too | One row wrapped over four lines like text, each line larger than the one above. No other chat had made it |
+  | 1 | The same, and to stop and let the user choose | Dealt twelve, drew none, and finished its own idea: a wall of every picture that bends away over a horizon |
+
+  The second pair came from the text itself: it had named that line and that cut as examples. An example in a skill becomes the answer. The third pair had no such help. So chance can widen what gets drawn, and only the user can choose. That is why `minimal-site` deals, draws and then stops. A site made this way took 14 to 23 minutes and $3.82 to $5.05, and $3.58 with the old text.
+- **A rule that seems to go against the request loses.** `minimal-site` said "Stop. Your turn ends here", and three chats of three with the user there finished a page all the same. One gave the reason: "Your skill says to stop and let you choose. You asked for the finished site, so I chose this one myself." Two things changed. The text now says that choosing is how the site gets made. And the tools carry the rule: `deal.mjs` writes twelve empty designs into a small site that works already, `board` names the ones nobody has drawn, and each tool ends with what comes next.
+
+  | | Before | After |
+  |---|---|---|
+  | Drew all twelve it had been dealt | 1 of 3 | 3 of 3 |
+  | Stopped with four to six pages and one question | 0 of 3 | 3 of 3, with five different kinds each |
+  | Time and cost until the user had something to say yes or no to | 13 to 18 min, $3.13 to $3.87 | 13 to 18 min, $2.63 to $3.88 |
+
+  Both changes came at once, so we can't say which of them did it.
+
+  One of the three was then given a number and one wish ("it has a bit too much empty space"). It finished that page in 802 s: front page, every project picture, About and phone. It keeps 60 frames a second in Chrome and WebKit, and three chats with no history gave it 24, 27 and 30 of 100 for being taken from another site, where close copies get 97. The number came from whoever ran the test, not from a client.
+- **Mixed by lot isn't loved either.** One client saw six pages dealt and drawn this way, and then a seventh, finished. They found every one clearly weaker than the sites they had sent. Side by side, the difference is in plain things, not in craft:
+
+  | | The three close builds they love | Ours |
+  |---|---|---|
+  | The pictures | All one size. One looks smaller only because it stands further away | Change size by a rule of their own, or are cut |
+  | The shape of the page | One, and it can be said in three words | Two or three ideas at once |
+  | The words | A name here and there | Lists of them |
+
+  Two more close builds, with the same pictures and the same care, were not among the loved ones. Both break the first line. This is read out of twelve pages afterwards, so it's a guess until it has been tried.
+
+  Another pattern in what this client has said: films of new ideas got a no. Trials on a live page, where they could change something themselves, got a choice. So the next try is a live page that crosses the loved builds with each other, and the client moves the point between them. Three chats with no history were asked where each page came from, 0 to 100: close copies 96 and 97, the three crosses 15, 32 and 45. White ground instead of the loved site's cream took one cross from 52 to 42. Another line of words at the top did nothing for it (50 and 52).
+- **Try what the text promises.** The kit said that it plays films, and it does. But `look.mjs` showed them standing still, because the skill told chats to serve the folder with Python, whose server can't send a part of a file. One page, one tool: six frames of six alike from Python, moving from `serve.mjs`, and 7 s instead of 21 to film it.
+- **Run the tools on the other system before you say they work there.** On Windows `deal`, `board`, `still` and `film` of `minimal-site` worked at the first try, and the films to choose from didn't: no ffmpeg. `look.mjs` now takes `ffmpeg-static` from npm too. The same test showed two faults that were ours on every system. Pictures were taken after 1.5 s, while the starter site needs 3.3 s to settle. And one loved site stood still on the board, because it doesn't answer the wheel before a pointer has been on the page.
+- **A phone-sized window isn't a phone.** `minimal-site` was checked at 393 × 852 in Chrome and WebKit, and all was well. In Safari on iOS 27.2, in the simulator, the names lay on top of the list at the foot, because the browser's bars leave only 714 of 874 px. And no film on a card started, because iOS loads nothing of a film before it is asked to play. Both are mended and looked at again there, and `look.mjs --phone` now has that height. Still not tried on a phone in the hand.
 - **Keep some test briefs unseen.** After three rounds the wording fits the briefs it was changed on. Only new ones show if it helps in general.
 - **Test old rules again when the model changes,** and delete those that no longer make a difference.
 
@@ -58,5 +106,5 @@ It started as a clean-up in December 2026. Most of the installed skills had neve
 - Long real sessions, large projects, Windows, and the Norwegian phrases.
 - `client-request` on real emails and screenshots.
 - "Eight frames in a row" in `minimal-site`. It came out of the first real use: spread-out frames had hidden that the picture flickered while it moved. Not tested against the version without it.
-- `minimal-site` on a real brief with real content, on larger sites, with other models, and judged by people. Each site was made once.
+- `minimal-site`: whether crosses that the client moves do better than pages dealt by lot, which did not. Until that is known, the text still teaches the lot, and it shouldn't be merged. Nor is it tried on larger sites, with other models or on a real phone.
 - The rule against sleeping: in the first two days more work ran in the background, but waiting did not go down.
